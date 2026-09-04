@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const NAV_ITEMS = [
   { label: "HOME", hasDropdown: true },
@@ -20,8 +21,20 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
   return (
     <header className="header" role="banner">
       <Link href="/" className="header__logo" aria-label="TheMineArch Home">
-        <span className="header__logo-name">TheMineArch</span>
-        <span className="header__logo-sub">Architecture studio</span>
+        <div className="header__logo-text">
+          <span className="header__logo-the">The</span>
+          <span className="header__logo-brand">MineArch</span>
+        </div>
+        <div className="header__logo-icon-wrap">
+          <Image
+            src="/images/logo-icon.png"
+            alt="TheMineArch Emblem"
+            width={38}
+            height={56}
+            className="header__logo-icon"
+            priority
+          />
+        </div>
       </Link>
 
       <nav className="header__nav" role="navigation" aria-label="Main navigation">

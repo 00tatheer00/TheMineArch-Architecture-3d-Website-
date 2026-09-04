@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 
 interface PreloaderProps {
@@ -55,7 +56,20 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       role="progressbar"
       aria-valuenow={Math.min(100, Math.round(progress))}
     >
-      <div className="preloader__logo">TheMineArch</div>
+      <div className="preloader__brand">
+        <Image
+          src="/images/logo-icon.png"
+          alt="TheMineArch Logo"
+          width={64}
+          height={96}
+          className="preloader__icon"
+          priority
+        />
+        <div className="preloader__logo-text">
+          <span className="preloader__logo-the">The</span>
+          <span className="preloader__logo-brand">MineArch</span>
+        </div>
+      </div>
       <div className="preloader__bar">
         <div
           className="preloader__bar-fill"
