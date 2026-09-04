@@ -1,69 +1,152 @@
-import Image from "next/image";
+"use client";
+
+import React, { useState, useCallback, useRef, useEffect } from "react";
+import gsap from "gsap";
+import { useFullPageScroll } from "@/hooks/useFullPageScroll";
+import Preloader from "@/components/Preloader/Preloader";
+import Header from "@/components/Header/Header";
+import Hero from "@/components/Hero/Hero";
+import Services from "@/components/Services/Services";
+import FeaturedWorks from "@/components/FeaturedWorks/FeaturedWorks";
+import About from "@/components/About/About";
+import Testimonials from "@/components/Testimonials/Testimonials";
+import News from "@/components/News/News";
+import Contact from "@/components/Contact/Contact";
+
+const SECTION_LABELS = [
+  "INTRODUCE",
+  "SERVICES",
+  "FEATURED WORKS",
+  "ABOUT",
+  "TESTIMONIALS",
+  "NEWS",
+  "CONTACT",
+];
+
+const TOTAL_SECTIONS = 7;
 
 export default function Home() {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const prevSection = useRef(0);
+
+  const { activeSection, goToSection } = useFullPageScroll({
+    totalSections: TOTAL_SECTIONS,
+    transitionDuration: 1000,
+    containerRef,
+  });
+
+  // Animate section label change
+  useEffect(() => {
+    if (prevSection.current !== activeSection && labelRef.current) {
+      gsap.to(labelRef.current, {
+        opacity: 0,
+        duration: 0.2,
+        onComplete: () => {
+          if (labelRef.current) {
+            labelRef.current.textContent = SECTION_LABELS[activeSection];
+            gsap.to(labelRef.current, { opacity: 1, duration: 0.3, delay: 0.3 });
+          }
+        },
+      });
+      prevSection.current = activeSection;
+    }
+  }, [activeSection]);
+
+  const handleLoadComplete = useCallback(() => {
+    setIsLoaded(true);
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Preloader onComplete={handleLoadComplete} />
+
+      {isLoaded && (
+        <>
+          <Header onMobileMenuToggle={() => setMobileMenuOpen(!mobileMenuOpen)} />
+
+          {/* Left section label — CSS animated via GSAP */}
+          <div className="section-label" ref={labelRef} aria-hidden="true">
+            {SECTION_LABELS[0]}
+          </div>
+
+          {/* Right dot navigation */}
+          <nav className="dot-nav" aria-label="Section navigation">
+            {Array.from({ length: TOTAL_SECTIONS }).map((_, i) => (
+              <button
+                key={i}
+                className={`dot-nav__dot ${
+                  i === activeSection ? "dot-nav__dot--active" : ""
+                }`}
+                onClick={() => goToSection(i)}
+                aria-label={`Go to ${SECTION_LABELS[i]}`}
+                aria-current={i === activeSection ? "true" : undefined}
+                type="button"
+              />
+            ))}
+          </nav>
+
+          {/* Footer bar */}
+          <footer className="footer-bar">
+            <span className="footer-bar__copyright">© Larson 2021</span>
+            <div className="footer-bar__langs">
+              <button
+                className="footer-bar__lang footer-bar__lang--active"
+                type="button"
+              >
+                ENG
+              </button>
+              <button className="footer-bar__lang" type="button">
+                FRA
+              </button>
+              <button className="footer-bar__lang" type="button">
+                GER
+              </button>
+            </div>
+          </footer>
+
+          {/* Full-page scroll container — GSAP controlled, no CSS transition */}
+          <div className="fullpage" ref={containerRef}>
+            <Hero isActive={activeSection === 0} />
+            <Services isActive={activeSection === 1} />
+            <FeaturedWorks isActive={activeSection === 2} />
+            <About isActive={activeSection === 3} />
+            <Testimonials isActive={activeSection === 4} />
+            <News isActive={activeSection === 5} />
+            <Contact isActive={activeSection === 6} />
+          </div>
+
+          {/* Mobile menu overlay */}
+          <div
+            className={`mobile-menu ${
+              mobileMenuOpen ? "mobile-menu--open" : ""
+            }`}
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <button
+              className="mobile-menu__close"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close menu"
+              type="button"
+            >
+              ✕
+            </button>
+            {["HOME", "ABOUT", "PROJECTS", "NEWS", "CONTACT", "SHOP"].map(
+              (item) => (
+                <button
+                  key={item}
+                  className="mobile-menu__item"
+                  onClick={() => setMobileMenuOpen(false)}
+                  type="button"
+                >
+                  {item}
+                </button>
+              )
+            )}
+          </div>
+        </>
+      )}
+    </>
   );
 }
