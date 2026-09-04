@@ -19,8 +19,8 @@ interface HeaderProps {
 export default function Header({ onMobileMenuToggle }: HeaderProps) {
   return (
     <header className="header" role="banner">
-      <Link href="/" className="header__logo" aria-label="Larson Home">
-        <span className="header__logo-name">Larson</span>
+      <Link href="/" className="header__logo" aria-label="TheMineArch Home">
+        <span className="header__logo-name">TheMineArch</span>
         <span className="header__logo-sub">Architecture studio</span>
       </Link>
 

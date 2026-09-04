@@ -10,7 +10,7 @@ interface ServicesProps {
 const SERVICES = [
   {
     title: "Architecture",
-    text: "Founded in 2007, Sparch is specializing in providing innovative services such as websitFounded in 2007",
+    text: "Founded in 2007, TheMineArch specializes in providing innovative architectural planning and contemporary design solutions.",
   },
   {
     title: "Interior",
@@ -22,7 +22,7 @@ const SERVICES = [
   },
   {
     title: "Building",
-    text: "Founded in 2007, Sparch is specializing in providing innovative services such as websitFounded in 2007",
+    text: "Founded in 2007, TheMineArch delivers comprehensive building design, structural innovation, and sustainable development.",
   },
 ];
 

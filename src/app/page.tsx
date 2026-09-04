@@ -90,7 +90,7 @@ export default function Home() {
 
           {/* Footer bar */}
           <footer className="footer-bar">
-            <span className="footer-bar__copyright">© Larson 2021</span>
+            <span className="footer-bar__copyright">© TheMineArch 2026</span>
             <div className="footer-bar__langs">
               <button
                 className="footer-bar__lang footer-bar__lang--active"

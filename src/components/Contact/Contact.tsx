@@ -90,7 +90,7 @@ export default function Contact({ isActive }: ContactProps) {
             (+706) 898-0751
           </p>
           <p className="contact__email" style={{ opacity: 0 }}>
-            larson@mail.com
+            contact@theminearch.com
           </p>
         </div>
 

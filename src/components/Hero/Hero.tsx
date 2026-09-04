@@ -73,11 +73,11 @@ export default function Hero({ isActive }: HeroProps) {
       <div className="hero__overlay" />
       <div className="hero__content" ref={contentRef}>
         <p className="hero__subtitle" style={{ opacity: 0 }}>
-          Welcome to Larson
+          Welcome to TheMineArch
         </p>
         <h1 className="hero__title">
           <span className="hero__title-line" style={{ display: "block", opacity: 0 }}>
-            LARSON
+            THEMINEARCH
           </span>
           <span
             className="hero__title-line text-accent"

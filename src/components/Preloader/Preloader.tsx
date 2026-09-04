@@ -55,7 +55,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       role="progressbar"
       aria-valuenow={Math.min(100, Math.round(progress))}
     >
-      <div className="preloader__logo">Larson</div>
+      <div className="preloader__logo">TheMineArch</div>
       <div className="preloader__bar">
         <div
           className="preloader__bar-fill"

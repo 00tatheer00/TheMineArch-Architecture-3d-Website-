@@ -17,16 +17,16 @@ const yesevaOne = Yeseva_One({
 });
 
 export const metadata: Metadata = {
-  title: "Larson — Interior & Architecture Studio",
+  title: "TheMineArch — Interior & Architecture Studio",
   description:
-    "Larson Architecture and Interior Design Studio. Premium portfolio showcasing luxury interior design, architecture, landscape, and building projects.",
+    "TheMineArch Architecture and Interior Design Studio. Premium portfolio showcasing luxury interior design, architecture, landscape, and building projects.",
   openGraph: {
-    title: "Larson — Interior & Architecture Studio",
+    title: "TheMineArch — Interior & Architecture Studio",
     description:
-      "Larson Architecture and Interior Design Studio. Premium portfolio showcasing luxury interior design projects.",
+      "TheMineArch Architecture and Interior Design Studio. Premium portfolio showcasing luxury interior design projects.",
     type: "website",
     locale: "en_US",
-    siteName: "Larson",
+    siteName: "TheMineArch",
   },
   robots: {
     index: true,

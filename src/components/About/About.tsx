@@ -80,7 +80,7 @@ export default function About({ isActive }: AboutProps) {
           amazing interiors
         </h2>
         <p className="about__text" style={{ opacity: 0 }}>
-          Founded in 2007, Larson Architecture Studio is specializing in
+          Founded in 2007, TheMineArch Architecture Studio is specializing in
           providing innovative interior and architectural design services. Our
           team of experienced designers creates unique spaces that blend
           functionality with aesthetic beauty.
