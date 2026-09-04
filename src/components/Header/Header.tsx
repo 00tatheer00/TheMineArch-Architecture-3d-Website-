@@ -21,10 +21,6 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
   return (
     <header className="header" role="banner">
       <Link href="/" className="header__logo" aria-label="TheMineArch Home">
-        <div className="header__logo-text">
-          <span className="header__logo-the">The</span>
-          <span className="header__logo-brand">MineArch</span>
-        </div>
         <div className="header__logo-icon-wrap">
           <Image
             src="/images/logo-icon.png"
@@ -34,6 +30,10 @@ export default function Header({ onMobileMenuToggle }: HeaderProps) {
             className="header__logo-icon"
             priority
           />
+        </div>
+        <div className="header__logo-text">
+          <span className="header__logo-the">The</span>
+          <span className="header__logo-brand">MineArch</span>
         </div>
       </Link>
 
