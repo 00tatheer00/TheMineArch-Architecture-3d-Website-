@@ -30,6 +30,7 @@ type Options = {
 };
 
 const C = (hex: string) => new THREE.Color(hex);
+export const MODE_DURATION = 3.2; // seconds — keep in sync with --mode-dur in globals.css
 
 /** Collects geometry per material and merges it into one mesh per material. */
 class Batch {
@@ -100,6 +101,7 @@ export class VillaScene {
 
   private sun!: THREE.DirectionalLight;
   private hemi!: THREE.HemisphereLight;
+  private moon!: THREE.DirectionalLight;
   private interiorLights: THREE.PointLight[] = [];
   private poolLight!: THREE.PointLight;
   private stars!: THREE.Points;
@@ -172,6 +174,7 @@ export class VillaScene {
     this.mode.t = opts.mode === 'night' ? 1 : 0;
     this.applyMode(this.mode.t);
     this.resize();
+    this.warmUp();
     this.bindEvents();
     this.playIntro();
   }
@@ -196,6 +199,11 @@ export class VillaScene {
     s.shadow.normalBias = 0.03;
     s.shadow.radius = 4;
     this.scene.add(s, s.target);
+
+    // Moonlight: no shadows (cheap), fades in as the sun sets.
+    this.moon = new THREE.DirectionalLight(0x9fb4e6, 0);
+    this.moon.position.set(-26, 30, 18);
+    this.scene.add(this.moon);
 
     const warm = 0xffb867;
     for (const p of [
@@ -385,42 +393,54 @@ export class VillaScene {
   }
 
   /* --------------------------------------------------------------- day/night */
+  private static readonly COL = {
+    sunHigh: C('#fff7ee'),
+    sunLow: C('#ff9e5c'),
+    hemiDay: C('#ffffff'),
+    hemiNight: C('#3a4a6e'),
+    groundDay: C('#b9b2a5'),
+    groundNight: C('#1a1c22'),
+    waterDay: C('#69a9b9'),
+    waterNight: C('#1f6d82'),
+  };
+  private lastSunT = -1;
+  private shadowFrame = 0;
+
   private applyMode(t: number) {
     const lerp = THREE.MathUtils.lerp;
     const sm = (a: number, b: number, x: number) => THREE.MathUtils.smoothstep(x, a, b);
+    const K = VillaScene.COL;
 
-    // Sun sets along an arc (0 → 0.6), then the same light returns as cool moonlight.
-    const sunK = Math.min(t / 0.6, 1);
-    const moonK = sm(0.6, 1, t);
-    if (t < 0.6) {
-      const el = lerp(0.72, -0.05, sunK);
-      const az = lerp(3.45, 4.0, sunK); // from the left, raking shadows towards the viewer
-      this.sun.position.set(Math.cos(az) * Math.cos(el) * 40, Math.sin(el) * 40 + 2, Math.sin(az) * Math.cos(el) * 40);
-      this.sun.color.setRGB(1, lerp(0.97, 0.62, sunK ** 1.5), lerp(0.93, 0.36, sunK ** 1.5));
-      this.sun.intensity = lerp(3.0, 0, sunK ** 2);
-    } else {
-      this.sun.position.set(-26, 30, 18);
-      this.sun.color.set('#9fb4e6');
-      this.sun.intensity = lerp(0, 0.4, moonK);
-    }
-    this.hemi.color.lerpColors(C('#ffffff'), C('#3a4a6e'), sm(0.2, 0.9, t));
-    this.hemi.groundColor.lerpColors(C('#b9b2a5'), C('#1a1c22'), sm(0.2, 0.9, t));
-    this.hemi.intensity = lerp(0.85, 0.16, sm(0.1, 0.9, t));
-    this.scene.environmentIntensity = lerp(0.9, 0.1, sm(0.1, 0.9, t));
+    // The sun sets along an arc while cool moonlight fades in alongside it (no jumps).
+    const sunK = sm(0, 0.68, t);
+    const el = lerp(0.72, 0.02, sunK);
+    const az = lerp(3.45, 4.0, sunK); // from the left, raking shadows towards the viewer
+    this.sun.position.set(Math.cos(az) * Math.cos(el) * 40, Math.sin(el) * 40 + 2, Math.sin(az) * Math.cos(el) * 40);
+    this.sun.color.lerpColors(K.sunHigh, K.sunLow, Math.pow(sunK, 1.4));
+    this.sun.intensity = 3.0 * Math.pow(1 - sunK, 1.6);
+    this.moon.intensity = 0.42 * sm(0.4, 1, t);
+    // Shadows only need re-rendering while the (visible) sun is actually moving.
+    if (Math.abs(sunK - this.lastSunT) > 1e-4 && this.sun.intensity > 0.02) this.shadowDirty = true;
+    this.lastSunT = sunK;
 
-    const lit = sm(0.35, 0.95, t); // lights come on at dusk
+    const dusk = sm(0.15, 0.9, t);
+    this.hemi.color.lerpColors(K.hemiDay, K.hemiNight, dusk);
+    this.hemi.groundColor.lerpColors(K.groundDay, K.groundNight, dusk);
+    this.hemi.intensity = lerp(0.85, 0.16, sm(0.05, 0.9, t));
+    this.scene.environmentIntensity = lerp(0.9, 0.1, sm(0.05, 0.9, t));
+
+    const lit = sm(0.3, 0.95, t); // lights come on gradually at dusk
     this.glass.emissiveIntensity = lerp(0, 0.8, lit);
     this.glass.opacity = lerp(0.34, 0.8, lit);
     this.glow.emissiveIntensity = lerp(0, 2.3, lit);
     this.lamps.emissiveIntensity = lerp(0, 5, lit);
     this.water.emissiveIntensity = lerp(0, 0.75, lit);
-    this.water.color.lerpColors(C('#69a9b9'), C('#1f6d82'), lit);
-    this.interiorLights.forEach((l) => (l.intensity = lerp(0, 14, lit)));
+    this.water.color.lerpColors(K.waterDay, K.waterNight, lit);
+    for (const l of this.interiorLights) l.intensity = lerp(0, 14, lit);
     this.poolLight.intensity = lerp(0, 12, lit);
-    (this.stars.material as THREE.PointsMaterial).opacity = sm(0.65, 1, t) * 0.85;
+    (this.stars.material as THREE.PointsMaterial).opacity = sm(0.6, 1, t) * 0.85;
     this.renderer.toneMappingExposure = lerp(1.0, 1.08, t);
     if (this.bloom) this.bloom.strength = lerp(0, 0.6, lit);
-    this.shadowDirty = true;
   }
 
   setMode(mode: Mode, animate = true) {
@@ -429,15 +449,29 @@ export class VillaScene {
     if (!animate || this.opts.reduced) {
       this.mode.t = to;
       this.applyMode(to);
+      this.shadowDirty = true;
       this.renderOnce();
       return;
     }
     this.modeTween = gsap.to(this.mode, {
       t: to,
-      duration: 2.6,
-      ease: 'power2.inOut',
+      duration: MODE_DURATION,
+      ease: 'sine.inOut',
       onUpdate: () => this.applyMode(this.mode.t),
+      onComplete: () => (this.shadowDirty = true),
     });
+  }
+
+  /** Compile every shader (incl. night bloom) up front so the first switch never stalls. */
+  private warmUp() {
+    this.renderer.compile(this.scene, this.camera);
+    if (this.composer && this.bloom) {
+      const s = this.bloom.strength;
+      this.bloom.strength = 0.05;
+      this.composer.render();
+      this.bloom.strength = s;
+    }
+    this.renderer.shadowMap.needsUpdate = true;
   }
 
   /* ------------------------------------------------------------------ intro */
@@ -564,7 +598,8 @@ export class VillaScene {
   }
 
   private draw() {
-    if (this.shadowDirty) {
+    // While the sun moves, refresh shadows every other frame (it moves slowly; halves the cost).
+    if (this.shadowDirty && (!this.modeTween?.isActive() || this.shadowFrame++ % 2 === 0)) {
       this.renderer.shadowMap.needsUpdate = true;
       this.shadowDirty = false;
     }

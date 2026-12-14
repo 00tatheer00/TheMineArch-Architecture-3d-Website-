@@ -12,13 +12,15 @@
 :root {
   --ease: cubic-bezier(0.2, 0.9, 0.1, 1);
   --ease-io: cubic-bezier(0.7, 0, 0.2, 1);
+  --ease-mode: cubic-bezier(0.37, 0, 0.63, 1); /* sine in-out, same as the 3D tween */
+  --ease-ink: cubic-bezier(0.83, 0, 0.17, 1); /* text crosses the mid-grey fast, so it never washes out */
   --pad: clamp(20px, 3.4vw, 56px);
   --sans: var(--font-sans), 'Helvetica Neue', Arial, sans-serif;
   --serif: var(--font-serif), 'Times New Roman', serif;
-  --mode-dur: 2.6s;
-  transition: --bg var(--mode-dur) var(--ease-io), --bg-2 var(--mode-dur) var(--ease-io), --card var(--mode-dur) var(--ease-io),
-    --ink var(--mode-dur) var(--ease-io), --ink-2 var(--mode-dur) var(--ease-io), --line var(--mode-dur) var(--ease-io),
-    --accent var(--mode-dur) var(--ease-io);
+  --mode-dur: 3.2s;
+  transition: --bg var(--mode-dur) var(--ease-mode), --bg-2 var(--mode-dur) var(--ease-mode), --card var(--mode-dur) var(--ease-mode),
+    --ink var(--mode-dur) var(--ease-ink), --ink-2 var(--mode-dur) var(--ease-ink), --line var(--mode-dur) var(--ease-mode),
+    --accent var(--mode-dur) var(--ease-mode);
 }
 html[data-theme='day'] {
   --bg: #efece6; --bg-2: #e6e2da; --card: #f6f4f0; --ink: #121212; --ink-2: #5d5953;
@@ -152,12 +154,12 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 .villa.is-live .villa__canvas { opacity: 1; }
 .poster { position: absolute; inset: 0; transition: opacity 1.4s ease; }
 .poster img { object-fit: cover; object-position: 50% 50%; }
-.poster--night { opacity: 0; transition: opacity var(--mode-dur) var(--ease-io); }
+.poster--night { opacity: 0; transition: opacity var(--mode-dur) var(--ease-mode); }
 [data-theme='night'] .poster--night { opacity: 1; }
 .hero.is-live .poster { opacity: 0; }
 .hero__dusk { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(80% 60% at 72% 62%, rgba(255, 150, 70, 0.32), transparent 70%); }
-.hero.is-shifting .hero__dusk { animation: dusk var(--mode-dur) var(--ease-io); }
-@keyframes dusk { 45% { opacity: 1; } }
+.is-shifting .hero__dusk { animation: dusk var(--mode-dur) var(--ease-mode); }
+@keyframes dusk { 0%, 100% { opacity: 0; } 50% { opacity: 0.85; } }
 .hero__fade { position: absolute; inset: auto 0 0; height: 26%; pointer-events: none; background: linear-gradient(to top, var(--bg), transparent); }
 .hero__ui { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-top: 108px; padding-bottom: 36px; pointer-events: none; }
 .hero__ui a, .hero__ui button { pointer-events: auto; }
@@ -180,7 +182,7 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 .render-ctl__hint { margin-top: 12px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); }
 .arc { height: 34px; margin: -4px 0 6px; color: var(--ink-2); }
 .arc path { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
-.arc circle { fill: var(--accent); transition: transform var(--mode-dur) var(--ease-io); transform-box: view-box; }
+.arc circle { fill: var(--accent); transition: transform var(--mode-dur) var(--ease-mode); transform-box: view-box; }
 
 /* Hotspots */
 .villa__spots { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
@@ -191,6 +193,7 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 .spot__dot:hover, .spot.is-open .spot__dot { transform: scale(1.12); background: var(--accent); color: #fff; }
 @keyframes ping { 0% { transform: scale(0.8); opacity: 0.7; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
 .spot__card { position: absolute; left: 24px; top: -10px; width: 250px; padding: 16px 18px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18); opacity: 0; transform: translateY(8px) scale(0.97); transform-origin: left top; transition: opacity 0.4s, transform 0.5s var(--ease); pointer-events: none; }
+.spot.is-flip .spot__card { left: auto; right: 24px; transform-origin: right top; }
 .spot.is-open .spot__card { opacity: 1; transform: none; pointer-events: auto; }
 .spot__card strong { display: block; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
 .spot__card p { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
@@ -421,4 +424,32 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 @media (max-width: 520px) {
   .hero__sub p { display: none; }
   .hero__sub { margin-top: 0; }
+}
+
+/* During a day/night shift: pause backdrop blur (re-blurred every frame otherwise) */
+.is-shifting .nav.is-scrolled, .is-shifting .render-ctl, .is-shifting .form, .is-shifting .compare__tag {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.is-shifting .nav.is-scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+.is-shifting .render-ctl { background: color-mix(in srgb, var(--card) 94%, transparent); }
+.hero__dusk, .poster { will-change: opacity; }
+
+/* ---------- Mobile polish ---------- */
+.feature__cta { white-space: nowrap; }
+@media (max-width: 820px) {
+  .section { padding: clamp(72px, 16vw, 110px) 0; }
+  .feature__cta { height: 38px; padding: 0 14px; font-size: 13px; right: 14px; bottom: 14px; }
+  .spot__card { width: min(230px, calc(100vw - 80px)); }
+}
+@media (max-width: 520px) {
+  /* Process: one clean column — number left, text right */
+  .steps { grid-template-columns: 1fr; }
+  .step, .step + .step, .step:nth-child(3) { padding: 22px 0 22px 0; border-left: 0; display: grid; grid-template-columns: 64px 1fr; column-gap: 8px; }
+  .step + .step { border-top: 1px solid var(--line); }
+  .step__no { grid-row: span 2; padding-top: 8px; }
+  .step h3 { margin: 0 0 6px; font-size: 1.7rem; }
+  .step p { font-size: 15px; }
+  .footer__word { font-size: 17.5vw; }
+  .hero__title .display { font-size: clamp(2.8rem, 13.6vw, 4.2rem); }
+  .chip { height: 40px; }
 }

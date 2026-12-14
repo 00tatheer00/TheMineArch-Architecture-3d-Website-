@@ -9,9 +9,17 @@ export function getMode(): Mode {
   return document.documentElement.dataset.theme === 'night' ? 'night' : 'day';
 }
 
+let shiftTimer: ReturnType<typeof setTimeout> | undefined;
+/** Matches --mode-dur in globals.css and MODE_DURATION in the 3D scene. */
+export const MODE_MS = 3200;
+
 export function setMode(mode: Mode) {
   const html = document.documentElement;
   if (html.dataset.theme === mode) return;
+  // While shifting, costly effects (backdrop blur) are paused so every frame stays smooth.
+  html.classList.add('is-shifting');
+  clearTimeout(shiftTimer);
+  shiftTimer = setTimeout(() => html.classList.remove('is-shifting'), MODE_MS + 100);
   html.dataset.theme = mode;
   try {
     localStorage.setItem('ma-mode', mode);

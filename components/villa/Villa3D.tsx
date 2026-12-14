@@ -57,6 +57,8 @@ export default function Villa3D() {
             if (!el) return;
             el.style.transform = `translate3d(${p.x}px, ${p.y}px, 0)`;
             el.classList.toggle('is-visible', p.visible);
+            // Open the card towards the side with more room, so it never leaves the screen.
+            el.classList.toggle('is-flip', p.x > window.innerWidth * 0.55);
           });
         },
       });

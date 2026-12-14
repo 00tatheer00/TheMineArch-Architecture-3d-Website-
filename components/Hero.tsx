@@ -1,9 +1,8 @@
 'use client';
 
 import { getImageProps } from 'next/image';
-import { useEffect, useRef } from 'react';
 import Villa3D from './villa/Villa3D';
-import { setMode, subscribe } from '@/lib/theme';
+import { setMode } from '@/lib/theme';
 import { Arrow, Moon, Sun } from './Icons';
 import { site } from '@/lib/content';
 
@@ -26,24 +25,8 @@ function Poster({ mode }: { mode: 'day' | 'night' }) {
 const d = (s: number) => ({ '--d': `${s}s` }) as React.CSSProperties;
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
-
-  // Warm "golden hour" wash while the render shifts between day and night.
-  useEffect(() => {
-    let t: ReturnType<typeof setTimeout>;
-    return subscribe(() => {
-      const el = ref.current;
-      if (!el) return;
-      el.classList.remove('is-shifting');
-      void el.offsetWidth;
-      el.classList.add('is-shifting');
-      clearTimeout(t);
-      t = setTimeout(() => el.classList.remove('is-shifting'), 2700);
-    });
-  }, []);
-
   return (
-    <section ref={ref} className="hero" id="top" aria-label="Residence 07 — interactive concept model">
+    <section className="hero" id="top" aria-label="Residence 07 — interactive concept model">
       <Poster mode="day" />
       <Poster mode="night" />
       <Villa3D />
