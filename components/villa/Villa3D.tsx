@@ -45,11 +45,20 @@ export default function Villa3D() {
       const { VillaScene } = await import('./VillaScene');
       if (cancelled || !canvas.current) return;
       const mobile = window.innerWidth < 820;
+      // Offline still renders for the gallery (?3d=1&shot=pool) — never used by visitors.
+      const shots: Record<string, { pos: [number, number, number]; target: [number, number, number]; fov: number }> = {
+        pool: { pos: [21, 1.5, 12.5], target: [5.5, 3.4, -2.2], fov: 40 },
+        garden: { pos: [-15.5, 1.65, 14], target: [-2, 2.6, -3], fov: 42 },
+        aerial: { pos: [9, 44, 20], target: [1.5, 0, -1.5], fov: 34 },
+        facade: { pos: [2, 3.9, 30], target: [2, 3.7, -2], fov: 32 },
+      };
+      const shot = shots[new URLSearchParams(location.search).get('shot') ?? ''];
       scene = new VillaScene(canvas.current, {
         mode: getMode(),
         mobile,
         reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-        hotspots: hotspots.map((h) => h.pos),
+        hotspots: shot ? [] : hotspots.map((h) => h.pos),
+        still: shot,
         onReady: () => setLive(true),
         onHotspots: (pts) => {
           pts.forEach((p, i) => {

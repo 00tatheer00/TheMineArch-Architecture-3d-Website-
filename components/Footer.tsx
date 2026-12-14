@@ -1,10 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useInView } from '@/lib/motion';
 import { nav, site } from '@/lib/content';
 
 export default function Footer() {
   const [time, setTime] = useState('');
+  const word = useRef<HTMLDivElement>(null);
+  useInView(word, undefined, '0px');
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: site.timezone });
     const tick = () => setTime(fmt.format(new Date()));
@@ -38,7 +41,15 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer__word" aria-hidden="true">The<em>Mine</em>Arch</div>
+      <div ref={word} className="footer__word" aria-hidden="true">
+        {'The|Mine|Arch'.split('|').map((part, k) =>
+          [...part].map((ch, i) => {
+            const n = k * 3 + i;
+            const span = <span key={`${k}${i}`} style={{ '--i': n } as React.CSSProperties}>{ch}</span>;
+            return k === 1 ? <em key={`${k}${i}`} style={{ '--i': n } as React.CSSProperties}>{ch}</em> : span;
+          }),
+        )}
+      </div>
       <div className="wrap">
         <div className="footer__bottom">
           <span>© {new Date().getFullYear()} TheMineArch. Founded by {site.founder}, {site.founded}.</span>

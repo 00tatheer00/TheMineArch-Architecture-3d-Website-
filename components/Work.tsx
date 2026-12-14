@@ -1,11 +1,43 @@
+'use client';
+
 import Image from 'next/image';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { featured } from '@/lib/content';
 import { ArrowUR } from './Icons';
 import ProjectIndex from './ProjectIndex';
 
+gsap.registerPlugin(ScrollTrigger);
+
+/** Selected work: full-bleed project cards that stack as you scroll. */
 export default function Work() {
+  const stack = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const cards = gsap.utils.toArray<HTMLElement>('.scard', stack.current);
+      cards.forEach((card, i) => {
+        const next = cards[i + 1];
+        // Each card's image drifts inside its frame.
+        gsap.fromTo(card.querySelector('.scard__img'), { yPercent: -7 }, {
+          yPercent: 7,
+          ease: 'none',
+          scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true },
+        });
+        if (!next) return;
+        // As the next card slides over, this one recedes.
+        const st = { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true };
+        gsap.to(card.querySelector('.scard__inner'), { scale: 0.92, ease: 'none', scrollTrigger: st });
+        gsap.to(card.querySelector('.scard__dim'), { opacity: 0.6, ease: 'none', scrollTrigger: st });
+      });
+    });
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section className="section" id="work" style={{ paddingTop: 0 }}>
+    <section className="work" id="work">
       <div className="wrap">
         <div className="head">
           <span className="label" data-reveal><i /> Selected work</span>
@@ -14,30 +46,40 @@ export default function Work() {
             <span><span style={{ '--i': 1 } as React.CSSProperties}>quietly <em>remarkable.</em></span></span>
           </h2>
         </div>
+      </div>
 
+      <div ref={stack} className="stack">
         {featured.map((p, i) => (
-          <article key={p.slug} className="feature">
-            <a href="#contact" className="feature__media" data-reveal="mask" aria-label={`View project — ${p.title}`}>
-              <div className="par" data-parallax="0.07">
-                <Image src={p.image} alt={p.alt} fill sizes="(max-width: 820px) 100vw, 66vw" />
+          <article key={p.slug} className="scard" style={{ '--i': i } as React.CSSProperties}>
+            <a href="#contact" className="scard__inner" aria-label={`View project — ${p.title}`}>
+              <div className="scard__img">
+                <Image src={p.image} alt={p.alt} fill sizes="100vw" />
               </div>
-              <span className="feature__cta">View project <ArrowUR /></span>
+              <div className="scard__shade" />
+              <div className="scard__dim" />
+              <div className="scard__top">
+                <span>({String(i + 1).padStart(2, '0')})</span>
+                <span>{p.discipline}</span>
+              </div>
+              <div className="scard__info">
+                <div>
+                  <h3 className="scard__title">{p.title}</h3>
+                  <p>{p.summary}</p>
+                </div>
+                <div className="scard__specs">
+                  <dl>
+                    <div><dt>Location</dt><dd>{p.place}</dd></div>
+                    <div><dt>Year</dt><dd>{p.year}</dd></div>
+                  </dl>
+                  <span className="scard__cta">View project <ArrowUR /></span>
+                </div>
+              </div>
             </a>
-            <div className="feature__info" data-reveal style={{ '--d': '0.15s' } as React.CSSProperties}>
-              <div>
-                <span className="feature__no">({String(i + 1).padStart(2, '0')}) — {p.discipline}</span>
-                <h3 className="feature__title">{p.title}</h3>
-                <p>{p.summary}</p>
-              </div>
-              <dl className="feature__specs">
-                <dt>Location</dt><dd>{p.place}</dd>
-                <dt>Year</dt><dd>{p.year}</dd>
-                <dt>Scope</dt><dd>{p.discipline}</dd>
-              </dl>
-            </div>
           </article>
         ))}
+      </div>
 
+      <div className="wrap">
         <ProjectIndex />
       </div>
     </section>

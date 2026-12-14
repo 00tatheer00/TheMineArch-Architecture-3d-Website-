@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import './sections.css';
 import { themeInitScript } from '@/lib/theme';
 import SmoothScroll from '@/components/SmoothScroll';
 

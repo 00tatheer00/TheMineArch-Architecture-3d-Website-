@@ -1,6 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useScrollVar } from '@/lib/motion';
+import { Elevation } from './Drawings';
 import { site } from '@/lib/content';
 import { Arrow } from './Icons';
 
@@ -8,6 +10,9 @@ const TYPES = ['Architecture', 'Interior', 'Landscape', 'Building'];
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const sheet = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  useScrollVar(sheet, { start: 'top 85%', end: 'center 45%', trigger: section });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,11 +34,14 @@ export default function Contact() {
   }
 
   return (
-    <section className="section rule" id="contact">
+    <section ref={section} className="section contact" id="contact">
+      <div ref={sheet} className="contact__sheet" aria-hidden="true">
+        <Elevation />
+      </div>
       <div className="wrap contact__grid">
         <div>
           <span className="label" data-reveal><i /> Contact</span>
-          <h2 className="display lines" data-reveal style={{ marginTop: 24 }}>
+          <h2 className="display lines contact__title" data-reveal>
             <span><span>Let&apos;s design</span></span>
             <span><span style={{ '--i': 1 } as React.CSSProperties}>what&apos;s <em>next.</em></span></span>
           </h2>
@@ -43,7 +51,8 @@ export default function Contact() {
             <div><dt>Studio</dt><dd>{site.address}</dd></div>
           </dl>
         </div>
-        <form className="form" onSubmit={submit} data-reveal style={{ '--d': '0.1s' } as React.CSSProperties}>
+        <form className="form card" onSubmit={submit} data-reveal style={{ '--d': '0.1s' } as React.CSSProperties}>
+          <p className="form__title">Start a project</p>
           <div className="form__two">
             <div className="field">
               <input id="name" name="name" required autoComplete="name" placeholder=" " />

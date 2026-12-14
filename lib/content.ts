@@ -32,22 +32,22 @@ export const hotspots = [
   {
     title: 'The cantilever',
     text: 'The upper floor reaches 8 m beyond its last support, giving the pool a shaded edge.',
-    pos: [10.2, 5.4, -0.3] as [number, number, number],
+    pos: [10.4, 5.4, -0.6] as [number, number, number],
   },
   {
     title: 'Oak brise-soleil',
     text: 'Vertical oak fins filter the low western sun and give the bedrooms privacy.',
-    pos: [-1.2, 6.2, -0.1] as [number, number, number],
+    pos: [-1.2, 6.1, -0.1] as [number, number, number],
   },
   {
     title: 'Glass pavilion',
     text: 'Floor-to-ceiling glazing turns the whole living space towards the garden.',
-    pos: [-4.5, 1.6, -0.9] as [number, number, number],
+    pos: [-5.2, 1.8, -1.0] as [number, number, number],
   },
   {
     title: 'Infinity pool',
     text: 'A 13 m lap pool with a flush edge, lit from within in the night render.',
-    pos: [9.5, 0.6, 3.6] as [number, number, number],
+    pos: [9.0, 0.3, 3.4] as [number, number, number],
   },
 ];
 
@@ -90,7 +90,7 @@ export const featured = [
 
 // CONFIRM: index entries
 export const index = [
-  { no: '07', title: 'Residence 07', place: 'Mornington, AU', discipline: 'Architecture', year: '2026', image: '/images/project-2.jpg' },
+  { no: '07', title: 'Residence 07', place: 'Mornington, AU', discipline: 'Architecture', year: '2026', image: '/images/r07/pool-day.jpg' },
   { no: '12', title: 'Noir Residence', place: 'Madrid, ES', discipline: 'Interior', year: '2024', image: '/images/hero-bg.jpg' },
   { no: '11', title: 'Foundry Loft', place: 'Melbourne, AU', discipline: 'Interior', year: '2023', image: '/images/project-1.jpg' },
   { no: '10', title: 'Garden House', place: 'Sydney, AU', discipline: 'Architecture', year: '2023', image: '/images/project-2.jpg' },
@@ -106,7 +106,7 @@ export const disciplines = [
     title: 'Architecture',
     text: 'New homes and buildings, from site strategy and massing to construction documentation.',
     points: ['Residential & commercial', 'Feasibility & planning', 'Construction documents'],
-    image: '/images/project-2.jpg',
+    image: '/images/r07/facade-day.jpg',
   },
   {
     no: '02',
@@ -120,14 +120,14 @@ export const disciplines = [
     title: 'Landscape',
     text: 'Outdoor rooms that extend the architecture: gardens, courtyards, pools and terraces.',
     points: ['Gardens & courtyards', 'Pools & terraces', 'Planting strategy'],
-    image: '/images/contact-bg.jpg',
+    image: '/images/r07/garden-day.jpg',
   },
   {
     no: '04',
     title: 'Building',
     text: 'Structural innovation and sustainable delivery, coordinated end to end with trusted builders.',
     points: ['Structure & services', 'Sustainability', 'Site supervision'],
-    image: '/images/project-1.jpg',
+    image: '/images/r07/pool-night.jpg',
   },
 ];
 
@@ -159,3 +159,31 @@ export const facts = [
 // CONFIRM: founder words drafted for layout
 export const founderQuote =
   'Architecture is patience — the patience to get every detail right, and the courage to leave out everything else.';
+
+/** Residence 07 renders: every view exists at 14:00 and 21:30 (rendered from the live 3D model). */
+export const residence = [
+  {
+    key: 'pool',
+    title: 'The cantilever',
+    text: 'The first floor reaches eight metres past its last support and shades the pool terrace.',
+    spec: '8 m overhang',
+  },
+  {
+    key: 'garden',
+    title: 'Arrival through the garden',
+    text: 'A board-formed concrete wall leads you in, then gives way to a fully glazed living room.',
+    spec: 'Board-formed concrete',
+  },
+  {
+    key: 'facade',
+    title: 'North elevation',
+    text: 'Oak fins filter the western sun; at night the same facade becomes a lantern.',
+    spec: 'Oak brise-soleil',
+  },
+  {
+    key: 'aerial',
+    title: 'The site from above',
+    text: 'House, deck and pool sit on one line, with the garden left open to the north.',
+    spec: '1 200 m² site',
+  },
+];

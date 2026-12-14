@@ -8,7 +8,8 @@ import { site } from '@/lib/content';
 
 /** Pre-rendered frame of the 3D scene: instant first paint, and the fallback where 3D won't run. */
 function Poster({ mode }: { mode: 'day' | 'night' }) {
-  const common = { alt: '', fill: true, sizes: '100vw', priority: mode === 'day' };
+  // Day is preloaded; night loads eagerly too, so a switch never waits on the network.
+  const common = { alt: '', fill: true, sizes: '100vw', ...(mode === 'day' ? { priority: true } : { loading: 'eager' as const }) };
   const { props: { srcSet: mobile } } = getImageProps({ ...common, src: `/images/render-${mode}-mobile.jpg` });
   const { props: desk } = getImageProps({ ...common, src: `/images/render-${mode}.jpg` });
   return (

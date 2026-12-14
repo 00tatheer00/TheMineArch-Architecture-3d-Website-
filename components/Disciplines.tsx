@@ -4,10 +4,12 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { disciplines } from '@/lib/content';
 
+/** Four disciplines as expanding image panels (horizontal on desktop, stacked on mobile). */
 export default function Disciplines() {
   const [open, setOpen] = useState(0);
+
   return (
-    <section className="section" id="disciplines" style={{ paddingTop: 0 }}>
+    <section className="section disciplines" id="disciplines">
       <div className="wrap">
         <div className="head">
           <span className="label" data-reveal><i /> Disciplines</span>
@@ -16,31 +18,43 @@ export default function Disciplines() {
             <span><span style={{ '--i': 1 } as React.CSSProperties}>one <em>continuous</em> idea.</span></span>
           </h2>
         </div>
-        <div className="disc">
-          {disciplines.map((d, i) => (
-            <div key={d.title} className={`disc__item${open === i ? ' is-open' : ''}`} data-reveal style={{ '--d': `${i * 0.08}s` } as React.CSSProperties}>
-              <button className="disc__row" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>
-                <span className="label disc__no">{d.no}</span>
-                <span className="disc__title">{d.title}</span>
-                <span className="disc__text">{d.text}</span>
-                <span className="disc__plus" aria-hidden="true" />
-              </button>
-              <div className="disc__body">
-                <div className="disc__inner">
-                  <div className="disc__content">
-                    <div className="disc__img">
-                      <Image src={d.image} alt="" fill sizes="(max-width: 820px) 100vw, 40vw" />
-                    </div>
-                    <ul className="disc__points">
-                      {d.points.map((p, j) => (
-                        <li key={p}>{p}<span>0{j + 1}</span></li>
+
+        <div className="panels" data-reveal>
+          {disciplines.map((d, i) => {
+            const isOpen = open === i;
+            return (
+              <article
+                key={d.no}
+                className={`panel${isOpen ? ' is-open' : ''}`}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
+              >
+                <button
+                  className="panel__hit"
+                  aria-expanded={isOpen}
+                  aria-controls={`panel-${d.no}`}
+                  onClick={() => setOpen(i)}
+                >
+                  <span className="sr-only">{d.title}</span>
+                </button>
+                <div className="panel__img">
+                  <Image src={d.image} alt="" fill sizes="(max-width: 900px) 100vw, 55vw" />
+                </div>
+                <div className="panel__shade" />
+                <span className="panel__no">{d.no}</span>
+                <h3 className="panel__title">{d.title}</h3>
+                <div className="panel__body" id={`panel-${d.no}`} aria-hidden={!isOpen}>
+                  <div>
+                    <p>{d.text}</p>
+                    <ul>
+                      {d.points.map((pt, k) => (
+                        <li key={pt}><span>{String(k + 1).padStart(2, '0')}</span>{pt}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

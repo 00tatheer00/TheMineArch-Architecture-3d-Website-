@@ -1,55 +1,107 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { gsap } from 'gsap';
 import { materials } from '@/lib/content';
+import { prefersReduced } from '@/lib/motion';
 
-/** Material library: textures generated with Python; tiles tilt and catch light under the cursor. */
+/** Material library: a sample board — one large swatch, a row of samples that fly in and settle. */
 export default function Materials() {
-  const move = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty('--ry', `${(x - 0.5) * 10}deg`);
-    el.style.setProperty('--rx', `${(0.5 - y) * 10}deg`);
-    el.style.setProperty('--mx', `${x * 100}%`);
-    el.style.setProperty('--my', `${y * 100}%`);
+  const [active, setActive] = useState(0);
+  const touched = useRef(false);
+  const section = useRef<HTMLElement>(null);
+  const board = useRef<HTMLDivElement>(null);
+  const visible = useRef(false);
+
+  // Samples scatter in once, then settle into the board.
+  useEffect(() => {
+    const el = board.current!;
+    const chips = el.querySelectorAll<HTMLElement>('.swatch');
+    const io = new IntersectionObserver(
+      ([e]) => {
+        visible.current = e.isIntersecting;
+        if (!e.isIntersecting || el.dataset.played) return;
+        el.dataset.played = '1';
+        if (prefersReduced()) return;
+        gsap.from(chips, {
+          x: () => gsap.utils.random(-160, 160),
+          y: () => gsap.utils.random(60, 220),
+          rotate: () => gsap.utils.random(-28, 28),
+          opacity: 0,
+          duration: 1.4,
+          ease: 'expo.out',
+          stagger: 0.06,
+        });
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Gentle auto-advance while on screen, until someone picks a sample.
+  useEffect(() => {
+    if (prefersReduced()) return;
+    const id = setInterval(() => {
+      if (!touched.current && visible.current && document.visibilityState === 'visible') setActive((a) => (a + 1) % materials.length);
+    }, 3600);
+    return () => clearInterval(id);
+  }, []);
+
+  const pick = (i: number) => {
+    touched.current = true;
+    setActive(i);
   };
-  const leave = (e: React.PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.style.setProperty('--rx', '0deg');
-    e.currentTarget.style.setProperty('--ry', '0deg');
-  };
+  const m = materials[active];
 
   return (
-    <section className="section materials" id="materials">
+    <section ref={section} className="section materials" id="materials">
       <div className="wrap">
         <div className="head">
           <span className="label" data-reveal><i /> Material library</span>
-          <div>
-            <h2 className="h2 lines" data-reveal>
-              <span><span>Honest materials</span></span>
-              <span><span style={{ '--i': 1 } as React.CSSProperties}>that <em>age well.</em></span></span>
-            </h2>
-            <p className="lead" style={{ marginTop: 24 }} data-reveal>
-              A palette we return to: tactile, durable and beautiful in both daylight and lamplight.
-            </p>
-          </div>
+          <h2 className="h2 lines" data-reveal>
+            <span><span>Honest materials</span></span>
+            <span><span style={{ '--i': 1 } as React.CSSProperties}>that <em>age well.</em></span></span>
+          </h2>
         </div>
-        <div className="mat-grid">
-          {materials.map((m, i) => (
-            <div key={m.file} className="mat" data-reveal style={{ '--d': `${(i % 4) * 0.08}s` } as React.CSSProperties}>
-              <div className="mat__tile" onPointerMove={move} onPointerLeave={leave}>
-                <Image src={`/images/materials/${m.file}.jpg`} alt={`${m.name} sample`} fill sizes="(max-width: 520px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-                <span className="mat__sheen" />
-                <span className="mat__no">M—{String(i + 1).padStart(2, '0')}</span>
-                <div className="mat__info">
-                  <strong>{m.name}</strong>
-                  <span>{m.spec}</span>
-                </div>
+
+        <div className="mlib">
+          <div className="mlib__stage" data-reveal="mask">
+            {materials.map((x, i) => (
+              <div key={x.file} className={`mlib__img${i === active ? ' is-on' : ''}`}>
+                <Image src={`/images/materials/${x.file}.jpg`} alt={i === active ? x.name : ''} fill sizes="(max-width: 900px) 100vw, 50vw" />
               </div>
+            ))}
+            <div className="mlib__caption">
+              <span className="mlib__no">M—{String(active + 1).padStart(2, '0')}</span>
+              <strong key={m.name} className="mlib__name">{m.name}</strong>
+              <span className="mlib__spec">{m.spec}</span>
             </div>
-          ))}
+          </div>
+
+          <div className="mlib__side">
+            <p className="lead">
+              A short palette we return to: tactile, durable and beautiful in both daylight and lamplight. Choose a sample.
+            </p>
+            <div ref={board} className="mlib__board" role="tablist" aria-label="Material samples">
+              {materials.map((x, i) => (
+                <button
+                  key={x.file}
+                  role="tab"
+                  aria-selected={i === active}
+                  className={`swatch${i === active ? ' is-on' : ''}`}
+                  onClick={() => pick(i)}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && pick(i)}
+                >
+                  <span className="swatch__img">
+                    <Image src={`/images/materials/${x.file}.jpg`} alt="" fill sizes="120px" />
+                  </span>
+                  <span className="swatch__name">{x.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
