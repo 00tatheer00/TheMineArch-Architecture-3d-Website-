@@ -11,10 +11,10 @@ export async function POST(req: Request) {
   const name = String(body.name ?? '').trim();
   const email = String(body.email ?? '').trim();
   const message = String(body.message ?? '').trim();
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2 || message.length > 5000) {
+  if (!name || name.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2 || message.length > 5000) {
     return NextResponse.json({ ok: false }, { status: 422 });
   }
-  // TODO: send the enquiry to the studio inbox.
-  console.log('New enquiry', { name, email, service: body.service, message });
+  // TODO: forward to the studio inbox.
+  console.log('New enquiry', { name, email, services: body.services, message });
   return NextResponse.json({ ok: true });
 }

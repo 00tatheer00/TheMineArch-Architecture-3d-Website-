@@ -8,9 +8,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1440, 1920],
     minimumCacheTTL: 60 * 60 * 24 * 365,
   },
-  experimental: {
-    optimizePackageImports: ['gsap', 'three'],
-  },
+  experimental: { optimizePackageImports: ['gsap', 'three'] },
 };
 
 export default nextConfig;

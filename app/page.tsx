@@ -1,8 +1,13 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
+import Statement from '@/components/Statement';
 import Work from '@/components/Work';
+import Compare from '@/components/Compare';
+import Disciplines from '@/components/Disciplines';
+import Materials from '@/components/Materials';
+import { Founder, Process } from '@/components/Studio';
 import Contact from '@/components/Contact';
-import { Marquee, Studio, Services, Founder, Stats, Process, Journal, Footer } from '@/components/Sections';
+import Footer from '@/components/Footer';
 
 export default function Home() {
   return (
@@ -10,14 +15,13 @@ export default function Home() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
-        <Studio />
-        <Services />
+        <Statement />
         <Work />
+        <Compare />
+        <Disciplines />
+        <Materials />
         <Founder />
-        <Stats />
         <Process />
-        <Journal />
         <Contact />
       </main>
       <Footer />

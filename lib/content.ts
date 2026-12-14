@@ -1,166 +1,161 @@
-// All site copy lives here so it can be edited without touching components.
-// Items marked CONFIRM are placeholders carried over from the prototype or
-// drafted for layout — replace them with real studio details before launch.
+// All site copy lives here. Items marked CONFIRM are placeholders — replace before launch.
 
 export const site = {
   name: 'TheMineArch',
-  tagline: 'Interior & Architecture Studio',
-  founded: 2007,
   founder: 'Raza Jan',
-  founderRole: 'Founder & Principal Designer',
-  // CONFIRM: prototype placeholder contact details
+  founderRole: 'Founder & Principal Architect',
+  founded: 2007,
+  // CONFIRM: carried over from the prototype
   email: 'contact@theminearch.com',
   phone: '(+706) 898-0751',
-  address: ['69 Queen St, Melbourne', 'Australia'],
+  city: 'Melbourne',
+  address: '69 Queen St, Melbourne, Australia',
+  timezone: 'Australia/Melbourne',
+  coords: '37°49′S  144°58′E',
   socials: [
     { label: 'Instagram', href: '#' },
-    { label: 'Facebook', href: '#' },
-    { label: 'X', href: '#' },
-    { label: 'YouTube', href: '#' },
+    { label: 'LinkedIn', href: '#' },
+    { label: 'Behance', href: '#' },
   ],
 };
 
 export const nav = [
-  { label: 'Studio', href: '#studio' },
-  { label: 'Services', href: '#services' },
   { label: 'Work', href: '#work' },
-  { label: 'Process', href: '#process' },
-  { label: 'Journal', href: '#journal' },
+  { label: 'Studio', href: '#studio' },
+  { label: 'Disciplines', href: '#disciplines' },
+  { label: 'Materials', href: '#materials' },
   { label: 'Contact', href: '#contact' },
 ];
 
-export const services = [
+/** 3D hotspots on the Residence 07 model (positions in model metres). */
+export const hotspots = [
+  {
+    title: 'The cantilever',
+    text: 'The upper floor reaches 8 m beyond its last support, giving the pool a shaded edge.',
+    pos: [10.2, 5.4, -0.3] as [number, number, number],
+  },
+  {
+    title: 'Oak brise-soleil',
+    text: 'Vertical oak fins filter the low western sun and give the bedrooms privacy.',
+    pos: [-1.2, 6.2, -0.1] as [number, number, number],
+  },
+  {
+    title: 'Glass pavilion',
+    text: 'Floor-to-ceiling glazing turns the whole living space towards the garden.',
+    pos: [-4.5, 1.6, -0.9] as [number, number, number],
+  },
+  {
+    title: 'Infinity pool',
+    text: 'A 13 m lap pool with a flush edge, lit from within in the night render.',
+    pos: [9.5, 0.6, 3.6] as [number, number, number],
+  },
+];
+
+export const statement =
+  'TheMineArch is an architecture and interior studio led by Raza Jan. Since 2007 we have designed homes, workplaces and landscapes where light, material and proportion do the talking — never decoration for its own sake.';
+
+// CONFIRM: project names, places and years were drafted for layout.
+export const featured = [
+  {
+    slug: 'noir-residence',
+    title: 'Noir Residence',
+    place: 'Madrid, Spain',
+    year: '2024',
+    discipline: 'Interior',
+    image: '/images/hero-bg.jpg',
+    alt: 'Living room with black marble feature wall, walnut ceiling and city views',
+    summary: 'A penthouse wrapped in Nero Marquina marble and smoked walnut, lit by linear grazing light.',
+  },
+  {
+    slug: 'garden-house',
+    title: 'Garden House',
+    place: 'Sydney, Australia',
+    year: '2023',
+    discipline: 'Architecture',
+    image: '/images/project-2.jpg',
+    alt: 'Double-height concrete living space opening onto a garden through full glazing',
+    summary: 'A double-height concrete home that dissolves into its garden through a 7 m glass wall.',
+  },
+  {
+    slug: 'library-office',
+    title: 'The Library Office',
+    place: 'Dubai, UAE',
+    year: '2022',
+    discipline: 'Workplace',
+    image: '/images/project-3.jpg',
+    alt: 'Executive office lined with lit walnut bookshelves overlooking a night skyline',
+    summary: 'An executive floor organised around a walnut library wall that glows at dusk.',
+  },
+];
+
+// CONFIRM: index entries
+export const index = [
+  { no: '07', title: 'Residence 07', place: 'Mornington, AU', discipline: 'Architecture', year: '2026', image: '/images/project-2.jpg' },
+  { no: '12', title: 'Noir Residence', place: 'Madrid, ES', discipline: 'Interior', year: '2024', image: '/images/hero-bg.jpg' },
+  { no: '11', title: 'Foundry Loft', place: 'Melbourne, AU', discipline: 'Interior', year: '2023', image: '/images/project-1.jpg' },
+  { no: '10', title: 'Garden House', place: 'Sydney, AU', discipline: 'Architecture', year: '2023', image: '/images/project-2.jpg' },
+  { no: '09', title: 'Courtyard Gardens', place: 'Perth, AU', discipline: 'Landscape', year: '2023', image: '/images/about-bg.jpg' },
+  { no: '08', title: 'The Library Office', place: 'Dubai, AE', discipline: 'Workplace', year: '2022', image: '/images/project-3.jpg' },
+  { no: '06', title: 'Quiet Suite', place: 'Melbourne, AU', discipline: 'Interior', year: '2022', image: '/images/contact-bg.jpg' },
+  { no: '05', title: 'Harbour Pavilion', place: 'Auckland, NZ', discipline: 'Building', year: '2021', image: '/images/project-1.jpg' },
+];
+
+export const disciplines = [
   {
     no: '01',
     title: 'Architecture',
-    text: 'Innovative architectural planning and contemporary design — from first sketch and massing studies to construction-ready drawings.',
-    tags: ['Residential', 'Commercial', 'Planning'],
+    text: 'New homes and buildings, from site strategy and massing to construction documentation.',
+    points: ['Residential & commercial', 'Feasibility & planning', 'Construction documents'],
+    image: '/images/project-2.jpg',
   },
   {
     no: '02',
-    title: 'Interior',
-    text: 'Interiors composed of light, material and proportion. Bespoke joinery, lighting and furniture curated around how you actually live.',
-    tags: ['Residences', 'Hospitality', 'Workplace'],
+    title: 'Interiors',
+    text: 'Spaces composed of light, material and proportion, with bespoke joinery, lighting and furniture.',
+    points: ['Residences & hospitality', 'Joinery & lighting design', 'Furniture & styling'],
+    image: '/images/hero-bg.jpg',
   },
   {
     no: '03',
     title: 'Landscape',
-    text: 'Outdoor rooms that extend the architecture — gardens, courtyards and terraces designed to soften and frame the built form.',
-    tags: ['Gardens', 'Courtyards', 'Terraces'],
+    text: 'Outdoor rooms that extend the architecture: gardens, courtyards, pools and terraces.',
+    points: ['Gardens & courtyards', 'Pools & terraces', 'Planting strategy'],
+    image: '/images/contact-bg.jpg',
   },
   {
     no: '04',
     title: 'Building',
-    text: 'Comprehensive building design, structural innovation and sustainable development, coordinated end to end with trusted builders.',
-    tags: ['Structure', 'Sustainability', 'Delivery'],
-  },
-];
-
-// CONFIRM: project names, locations and years are drafted for layout.
-export const projects = [
-  {
-    title: 'Noir Residence',
-    category: 'Interior',
-    location: 'Spain',
-    year: '2024',
-    image: '/images/hero-bg.jpg',
-    alt: 'Living room with black marble feature wall, walnut ceiling and city views',
-  },
-  {
-    title: 'Foundry Loft',
-    category: 'Interior · Renovation',
-    location: 'Melbourne',
-    year: '2023',
+    text: 'Structural innovation and sustainable delivery, coordinated end to end with trusted builders.',
+    points: ['Structure & services', 'Sustainability', 'Site supervision'],
     image: '/images/project-1.jpg',
-    alt: 'Industrial loft with exposed brick, steel windows and a low grey sofa',
-  },
-  {
-    title: 'Garden House',
-    category: 'Architecture',
-    location: 'Sydney',
-    year: '2023',
-    image: '/images/project-2.jpg',
-    alt: 'Double-height concrete living space opening onto a garden through full glazing',
-  },
-  {
-    title: 'The Library Office',
-    category: 'Workplace',
-    location: 'Dubai',
-    year: '2022',
-    image: '/images/project-3.jpg',
-    alt: 'Executive office lined with lit walnut bookshelves overlooking a night skyline',
-  },
-  {
-    title: 'Quiet Suite',
-    category: 'Interior',
-    location: 'Melbourne',
-    year: '2022',
-    image: '/images/contact-bg.jpg',
-    alt: 'Dark bedroom with linen bedding, board-formed concrete and a pleated lamp',
   },
 ];
 
-// CONFIRM: figures other than years are placeholders.
-export const stats = [
-  { value: new Date().getFullYear() - 2007, suffix: '', label: 'Years of practice' },
-  { value: 240, suffix: '+', label: 'Projects delivered' },
-  { value: 12, suffix: '', label: 'Countries' },
-  { value: 4, suffix: '', label: 'Disciplines, one studio' },
+export const materials = [
+  { name: 'Board-formed concrete', spec: 'Structure · Walls', file: 'concrete' },
+  { name: 'European oak', spec: 'Floors · Brise-soleil', file: 'oak' },
+  { name: 'Roman travertine', spec: 'Terraces · Pool coping', file: 'travertine' },
+  { name: 'Brushed brass', spec: 'Hardware · Lighting', file: 'brass' },
+  { name: 'Washed linen', spec: 'Upholstery · Drapery', file: 'linen' },
+  { name: 'Terrazzo', spec: 'Wet areas · Joinery tops', file: 'terrazzo' },
+  { name: 'Smoked glass', spec: 'Screens · Shelving', file: 'smoked-glass' },
 ];
 
 export const process = [
-  {
-    title: 'Listen',
-    text: 'We start with how you live and work — site visits, briefs and the details that matter to you.',
-  },
-  {
-    title: 'Concept',
-    text: 'Sketches, mood, material palettes and 3D studies until the idea feels inevitable.',
-  },
-  {
-    title: 'Develop',
-    text: 'Technical drawings, joinery, lighting and specification — every junction resolved on paper first.',
-  },
-  {
-    title: 'Deliver',
-    text: 'We stay on site with builders and craftspeople through to the final styled reveal.',
-  },
+  { title: 'Listen', text: 'Site walks, briefs and the details that matter to how you live and work.' },
+  { title: 'Draw', text: 'Sketches, models and 3D studies, day and night, until the idea feels inevitable.' },
+  { title: 'Resolve', text: 'Every junction, material and light fitting resolved on paper before site.' },
+  { title: 'Build', text: 'On site with builders and craftspeople through to the final styled reveal.' },
 ];
 
-export const principles = [
-  'Light before decoration',
-  'Materials that age well',
-  'Proportion is everything',
-  'Details you can feel',
+// CONFIRM: figures other than "founded"
+export const facts = [
+  { value: 2007, label: 'Founded by Raza Jan' },
+  { value: 240, suffix: '+', label: 'Projects completed' },
+  { value: 12, label: 'Countries' },
+  { value: 4, label: 'Disciplines, one studio' },
 ];
 
-export const journal = [
-  {
-    date: 'Nov 2026',
-    title: 'Designing with dark materials',
-    text: 'Why black marble, smoked oak and bronze make a room feel warmer, not smaller — when the light is right.',
-    image: '/images/hero-bg.jpg',
-  },
-  {
-    date: 'Sep 2026',
-    title: 'Inside the studio',
-    text: 'Models, sketches and samples: a look at how a TheMineArch project takes shape on the table.',
-    image: '/images/about-bg.jpg',
-  },
-  {
-    date: 'Jul 2026',
-    title: 'Sustainable without compromise',
-    text: 'How we bring low-impact materials into projects without trading away a single detail.',
-    image: '/images/project-2.jpg',
-  },
-];
-
-// CONFIRM: founder copy drafted for layout — replace with Raza Jan's own words.
-export const founder = {
-  quote:
-    'Great architecture is patience — the patience to get every detail right, and the courage to leave out everything else.',
-  bio: [
-    'Raza Jan founded TheMineArch in 2007 with a simple conviction: a space should be designed around the people who live in it, not around trends.',
-    'Nearly two decades on, he still leads every project personally — from the first conversation and site walk to the final styled reveal — guiding a studio of architects, interior designers and makers.',
-  ],
-};
+// CONFIRM: founder words drafted for layout
+export const founderQuote =
+  'Architecture is patience — the patience to get every detail right, and the courage to leave out everything else.';

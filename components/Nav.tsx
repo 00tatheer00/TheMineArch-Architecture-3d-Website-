@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Logo from './Logo';
+import DayNight from './DayNight';
+import { Arrow } from './Icons';
 import { nav, site } from '@/lib/content';
 
 export default function Nav() {
@@ -14,17 +16,16 @@ export default function Nav() {
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
-      setScrolled(y > 40);
-      setHidden(y > 300 && y > last + 2);
-      if (y < last - 2) setHidden(false);
+      setScrolled(y > 30);
+      if (y > 400 && y > last + 4) setHidden(true);
+      else if (y < last - 4 || y < 400) setHidden(false);
       last = y;
       ticking = false;
     };
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
     };
     const close = () => setOpen(false);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -47,40 +48,42 @@ export default function Nav() {
   return (
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
-        <div className="nav__inner container intro" style={{ '--d': '0s' } as React.CSSProperties}>
+        <div className="wrap nav__inner intro-in">
           <a href="#top" aria-label="TheMineArch — home"><Logo /></a>
           <nav className="nav__links" aria-label="Primary">
             {nav.map((n) => (
-              <a key={n.href} href={n.href} className="nav__link">
-                <span data-text={n.label}>{n.label}</span>
+              <a key={n.href} href={n.href}>{n.label}</a>
+            ))}
+          </nav>
+          <div className="nav__right">
+            <DayNight />
+            <a href="#contact" className="btn btn--solid"><span>Start a project</span><Arrow /></a>
+            <button
+              className={`burger${open ? ' is-open' : ''}`}
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="menu"
+              onClick={() => setOpen((o) => !o)}
+            >
+              <i /><i />
+            </button>
+          </div>
+        </div>
+      </header>
+      <div id="menu" className={`menu${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
+        <div className="wrap">
+          <nav aria-label="Mobile">
+            {nav.map((n, i) => (
+              <a key={n.href} href={n.href} style={{ '--i': i } as React.CSSProperties}>
+                {n.label}
+                <small>0{i + 1}</small>
               </a>
             ))}
           </nav>
-          <a href="#contact" className="btn btn--small btn--gold nav__cta"><span>Let&apos;s talk</span></a>
-          <button
-            className={`nav__burger${open ? ' is-open' : ''}`}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((o) => !o)}
-          >
-            <i /><i />
-          </button>
-        </div>
-      </header>
-
-      <div id="mobile-menu" className={`menu${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
-        <nav className="menu__links container" aria-label="Mobile">
-          {nav.map((n, i) => (
-            <a key={n.href} href={n.href} style={{ '--i': i } as React.CSSProperties}>
-              <small>0{i + 1}</small>
-              {n.label}
-            </a>
-          ))}
-        </nav>
-        <div className="menu__foot container">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <span>{site.phone}</span>
+          <div className="menu__foot">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <span>{site.phone}</span>
+          </div>
         </div>
       </div>
     </>

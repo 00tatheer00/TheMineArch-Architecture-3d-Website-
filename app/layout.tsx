@@ -1,62 +1,57 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import { themeInitScript } from '@/lib/theme';
 import SmoothScroll from '@/components/SmoothScroll';
-import Cursor from '@/components/Cursor';
-import Preloader from '@/components/Preloader';
 
-const display = localFont({
-  src: './fonts/yeseva.woff2',
-  weight: '400',
-  variable: '--font-display',
+const sans = localFont({
+  src: './fonts/inter-tight.woff2',
+  weight: '100 900',
+  variable: '--font-sans',
   display: 'swap',
 });
 
-const sans = localFont({
-  src: './fonts/manrope.woff2',
-  weight: '200 800',
-  variable: '--font-sans',
+const serif = localFont({
+  src: [
+    { path: './fonts/instrument-serif.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/instrument-serif-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-serif',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://theminearch.com'),
-  title: 'TheMineArch — Interior & Architecture Studio',
+  title: 'TheMineArch — Architecture & Interiors by Raza Jan',
   description:
-    'TheMineArch is an architecture and interior design studio founded in 2007 by Raza Jan. Architecture, interiors, landscape and building design.',
+    'TheMineArch is an architecture and interior design studio founded in 2007 by Raza Jan. Architecture, interiors, landscape and building — shaped by light.',
   openGraph: {
-    title: 'TheMineArch — Interior & Architecture Studio',
-    description: 'Architecture and interiors that endure. Founded in 2007 by Raza Jan.',
+    title: 'TheMineArch — Architecture & Interiors',
+    description: 'Spaces shaped by light. Architecture and interior studio founded by Raza Jan in 2007.',
     siteName: 'TheMineArch',
     type: 'website',
-    images: ['/images/hero-bg.jpg'],
+    images: ['/images/render-day.jpg'],
   },
   twitter: { card: 'summary_large_image' },
-  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b0b0b',
   width: 'device-width',
   initialScale: 1,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#efece6' },
+    { media: '(prefers-color-scheme: dark)', color: '#0c0e12' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="day" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* Show the intro preloader once per browser session only. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var d=document.documentElement;if(sessionStorage.getItem('ma-seen'))d.classList.add('no-pre');sessionStorage.setItem('ma-seen','1')}catch(e){}",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <Preloader />
         <SmoothScroll />
-        <Cursor />
         {children}
       </body>
     </html>

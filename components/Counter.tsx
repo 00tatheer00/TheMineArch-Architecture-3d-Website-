@@ -4,21 +4,19 @@ import { useEffect, useRef } from 'react';
 
 export default function Counter({ value, suffix = '' }: { value: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-
   useEffect(() => {
     const el = ref.current!;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    el.textContent = '0' + suffix;
+    const from = value > 1000 ? value - 40 : 0;
+    el.textContent = from + suffix;
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
         const t0 = performance.now();
-        const dur = 1800;
         const step = (now: number) => {
-          const k = Math.min((now - t0) / dur, 1);
-          const eased = 1 - Math.pow(1 - k, 4);
-          el.textContent = Math.round(value * eased) + suffix;
+          const k = Math.min((now - t0) / 1900, 1);
+          el.textContent = Math.round(from + (value - from) * (1 - Math.pow(1 - k, 4))) + suffix;
           if (k < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -28,7 +26,5 @@ export default function Counter({ value, suffix = '' }: { value: number; suffix?
     io.observe(el);
     return () => io.disconnect();
   }, [value, suffix]);
-
-  // Server HTML shows the real number (good for SEO and no-JS).
   return <span ref={ref}>{value + suffix}</span>;
 }
