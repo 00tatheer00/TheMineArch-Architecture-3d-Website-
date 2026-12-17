@@ -129,10 +129,13 @@ em, .serif { font-family: var(--serif); font-style: italic; font-weight: 400; le
 .menu__foot { margin-top: 36px; display: flex; justify-content: space-between; gap: 16px; color: var(--ink-2); font-size: 14px; }
 
 /* Logo ------------------------------------------------------------------- */
-.logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 600; font-size: 18px; letter-spacing: -0.035em; }
-.logo svg { width: 20px; height: 26px; color: var(--accent); }
-.logo b { font-weight: 600; }
-.logo span { color: var(--ink-2); font-weight: 400; }
+:root { --brand-gold: #b98d5e; }
+.logo { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
+.logo__mark { width: 22px; height: 33px; flex: none; }
+/* wordmark: thin, widely tracked capitals; the A is a gold chevron */
+.wm { display: inline-flex; align-items: baseline; font-weight: 400; font-size: 14px; letter-spacing: 0.3em; line-height: 1; white-space: nowrap; }
+.wm > span:last-child { margin-right: -0.3em; }
+.wm__a { width: 0.72em; height: 0.72em; margin: 0 0.3em 0 0.02em; overflow: visible; align-self: baseline; transform: translateY(0.02em); }
 
 /* Day / Night toggle ------------------------------------------------------ */
 .dn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 6px 0 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
@@ -223,7 +226,6 @@ html:not(.seen) .hero { --pre: 0.9s; }
 .btn--light:hover { color: #111; border-color: #fff; }
 /* nav over the photo (home page, before scrolling) */
 .has-hero .nav:not(.is-scrolled) { --ink: #fff; --ink-2: rgba(255, 255, 255, 0.8); --line: rgba(255, 255, 255, 0.3); --bg: #121212; --bg-2: rgba(255, 255, 255, 0.16); color: #fff; }
-.has-hero .nav:not(.is-scrolled) .logo span { color: rgba(255, 255, 255, 0.8); }
 .has-hero .nav:not(.is-scrolled):not(.is-hidden) { background: linear-gradient(rgba(0, 0, 0, 0.38), transparent); }
 
 .hero__ui { position: relative; z-index: 2; height: 100%; display: grid; grid-template-rows: auto 1fr auto; padding-top: 104px; padding-bottom: 34px; pointer-events: none; }

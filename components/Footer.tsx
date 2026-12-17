@@ -43,13 +43,15 @@ export default function Footer() {
         </div>
       </div>
       <div ref={word} className="footer__word" aria-hidden="true">
-        {'The|Mine|Arch'.split('|').map((part, k) =>
-          [...part].map((ch, i) => {
-            const n = k * 3 + i;
-            const span = <span key={`${k}${i}`} style={{ '--i': n } as React.CSSProperties}>{ch}</span>;
-            return k === 1 ? <em key={`${k}${i}`} style={{ '--i': n } as React.CSSProperties}>{ch}</em> : span;
-          }),
-        )}
+        {[...'THE MINE'].map((ch, i) => (
+          <span key={i} style={{ '--i': i } as React.CSSProperties}>{ch === ' ' ? '\u00a0' : ch}</span>
+        ))}
+        <span className="footer__a" style={{ '--i': 8 } as React.CSSProperties}>
+          <svg viewBox="0 0 10 12"><path d="M0.9 12L5 0.9L9.1 12" fill="none" stroke="var(--brand-gold)" strokeWidth="0.7" /></svg>
+        </span>
+        {[...'RCH'].map((ch, i) => (
+          <span key={`r${i}`} style={{ '--i': 9 + i } as React.CSSProperties}>{ch}</span>
+        ))}
       </div>
       <div className="wrap">
         <div className="footer__bottom">

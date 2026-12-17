@@ -148,10 +148,10 @@ body::before {
 .footer__clock { font-size: 15px; grid-column: 1 / -1; }
 @media (min-width: 900px) { .footer__clock { grid-column: auto; } }
 .footer__clock strong { display: block; font-size: clamp(2.2rem, 3vw, 3rem); font-weight: 500; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.footer__word { font-size: 17.4vw; font-weight: 600; letter-spacing: -0.075em; line-height: 0.8; white-space: nowrap; margin: 0 -0.04em; padding: 0.06em 0 0.04em; color: var(--ink); overflow: hidden; }
-.footer__word span, .footer__word em { display: inline-block; transform: translateY(105%); transition: transform 1.3s var(--ease); transition-delay: calc(var(--i) * 0.045s); }
-.footer__word em { font-weight: 400; letter-spacing: -0.04em; color: var(--accent); }
-.footer__word.is-in span, .footer__word.is-in em { transform: none; }
+.footer__word { display: flex; justify-content: center; align-items: baseline; font-size: 10.6vw; font-weight: 300; letter-spacing: 0.06em; line-height: 0.82; white-space: nowrap; padding: 0.08em 0 0.04em; color: var(--ink); overflow: hidden; }
+.footer__word > span { display: inline-block; transform: translateY(105%); transition: transform 1.3s var(--ease); transition-delay: calc(var(--i) * 0.045s); }
+.footer__word.is-in > span { transform: none; }
+.footer__a svg { width: 0.72em; height: 0.72em; display: block; margin: 0 0.06em; overflow: visible; }
 .footer__bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 28px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--line); margin-top: 3vw; }
 
 /* During a day/night shift: skip costly blur on cards too */
@@ -234,17 +234,17 @@ body::before {
 .curtain.is-reveal { transform: translateY(-100%); transition: transform 0.9s var(--ease-io) 0.1s; }
 .curtain__inner { display: flex; align-items: center; gap: 16px; font-size: clamp(1.6rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -0.04em; opacity: 0; transform: translateY(20px); transition: opacity 0.4s, transform 0.6s var(--ease); }
 .curtain.is-cover .curtain__inner { opacity: 1; transform: none; transition-delay: 0.3s; }
-.curtain__inner svg { width: 30px; height: 40px; color: var(--accent); }
+.curtain__mark { width: 30px; height: 44px; }
+.curtain__inner .wm { font-size: clamp(1rem, 2vw, 1.4rem); }
 
 /* Preloader (first visit per session) ------------------------------------------------ */
 .preloader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: grid; place-items: center; animation: pre-out 0.8s var(--ease-io) 0.95s both; pointer-events: none; }
 .seen .preloader { display: none; }
 .preloader__mark { display: grid; justify-items: center; gap: 18px; animation: pre-fade 0.4s ease 0.85s both; }
-.preloader__mark svg { width: 46px; height: 60px; color: var(--accent); }
+.preloader__logo { width: 40px; height: 60px; color: var(--ink); }
 .preloader__mark path { stroke-dasharray: 1 1; animation: pre-draw 0.9s var(--ease-io) both; }
-.preloader__word { overflow: hidden; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 500; letter-spacing: -0.045em; }
-.preloader__word span { display: inline-block; animation: intro-line 0.8s var(--ease) 0.15s both; }
-.preloader__word em { color: var(--accent); }
+.preloader__word { overflow: hidden; font-size: clamp(1.1rem, 2.2vw, 1.5rem); padding: 0.2em 0; }
+.preloader__word > span { display: inline-flex; animation: intro-line 0.8s var(--ease) 0.15s both; }
 .preloader__bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: left; animation: pre-bar 0.9s var(--ease-io) both; }
 @keyframes pre-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pre-bar { from { transform: scaleX(0); } }

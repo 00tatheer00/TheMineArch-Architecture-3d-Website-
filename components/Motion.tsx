@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { gsap } from 'gsap';
+import { LogoMark, Wordmark } from './Logo';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 /** Text that rolls up to a copy of itself on hover (the parent link/button is the hover target). */
@@ -117,10 +118,8 @@ export function Curtain() {
   return (
     <div className={`curtain is-${state}`} aria-hidden="true">
       <div className="curtain__inner">
-        <svg viewBox="0 0 40 52" fill="none">
-          <path d="M3 50V24h6v26M14 50V11h6v39M25 50V2h6v48M35 50V18h3v32" stroke="currentColor" strokeWidth="2.4" />
-        </svg>
-        <span>{title || 'TheMineArch'}</span>
+        <LogoMark className="curtain__mark" />
+        {title ? <span>{title}</span> : <Wordmark />}
       </div>
     </div>
   );
@@ -157,10 +156,8 @@ export function Preloader() {
   return (
     <div className="preloader" aria-hidden="true">
       <div className="preloader__mark">
-        <svg viewBox="0 0 40 52" fill="none">
-          <path pathLength={1} d="M3 50V24h6v26M14 50V11h6v39M25 50V2h6v48M35 50V18h3v32" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-        <p className="preloader__word"><span>The<em>Mine</em>Arch</span></p>
+        <LogoMark className="preloader__logo" draw />
+        <p className="preloader__word"><Wordmark /></p>
       </div>
       <span className="preloader__bar" />
     </div>
