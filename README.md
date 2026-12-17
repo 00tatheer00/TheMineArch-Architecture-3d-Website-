@@ -1,9 +1,9 @@
-# TheMineArch: Architecture & Interiors by Raza Jan
+# TheMineArch: Architecture & Interiors by Syed Raza Jan
 
 ![Day](docs/preview-day.jpg)
 ![Night](docs/preview-night.jpg)
 
-The website for TheMineArch, the architecture and interior studio founded by Raza Jan in 2007.
+The website for TheMineArch, the architecture and interior studio founded by Syed Raza Jan in 2017.
 The hero is a real photograph of a courtyard pool, by **day and by night**. One click shifts it: the light
 drops to blue hour first, then the lanterns come on, with a warm sunset wash and a light sweep in between,
 and the whole site's theme fades with it.

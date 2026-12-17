@@ -157,11 +157,11 @@ insert into public.settings (id, data) values (1, '{
   "city": "Melbourne",
   "timezone": "Australia/Melbourne",
   "socials": [{"label": "Instagram", "href": ""}, {"label": "LinkedIn", "href": ""}, {"label": "Behance", "href": ""}],
-  "founder": "Raza Jan",
+  "founder": "Syed Raza Jan",
   "founderRole": "Founder & Principal Architect",
   "founderQuote": "Architecture is patience — the patience to get every detail right, and the courage to leave out everything else.",
   "founderImage": "/images/about-bg.jpg",
-  "statement": "TheMineArch is an architecture and interior studio led by Raza Jan. Since 2007 we have shaped homes, workplaces and gardens where light and proportion do the talking."
+  "statement": "TheMineArch is an architecture and interior studio led by Syed Raza Jan. Since 2017 we have shaped homes, workplaces and gardens where light and proportion do the talking."
 }'::jsonb) on conflict (id) do nothing;
 
 -- ---------------------------------------------------------------- make yourself an admin

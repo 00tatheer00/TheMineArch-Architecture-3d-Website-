@@ -184,11 +184,6 @@ export default function Hero({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       <div className="hero__ui wrap">
-        <div className="hero__meta intro-in" style={d(0.3)}>
-          <span className="label"><i /> Architecture &amp; Interiors — Est. {base.founded}</span>
-          <span className="label hero__coords">{site.city}</span>
-        </div>
-
         <div className="hero__title">
           <h1 className="display">
             <span className="intro-line"><span style={d(0.15)}>Spaces shaped</span></span>

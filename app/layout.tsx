@@ -28,12 +28,12 @@ export const metadata: Metadata = {
         ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
         : 'https://theminearch.vercel.app'),
   ),
-  title: 'TheMineArch — Architecture & Interiors by Raza Jan',
+  title: 'TheMineArch — Architecture & Interiors by Syed Raza Jan',
   description:
-    'TheMineArch is an architecture and interior design studio founded in 2007 by Raza Jan. Architecture, interiors, landscape and building — shaped by light.',
+    'TheMineArch is an architecture and interior design studio founded in 2017 by Syed Raza Jan. Architecture, interiors and visualization — shaped by light.',
   openGraph: {
     title: 'TheMineArch — Architecture & Interiors',
-    description: 'Spaces shaped by light. Architecture and interior studio founded by Raza Jan in 2007.',
+    description: 'Spaces shaped by light. Architecture and interior studio founded by Syed Raza Jan in 2017.',
     siteName: 'TheMineArch',
     type: 'website',
     locale: 'en_AU',
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'TheMineArch — Architecture & Interiors',
-    description: 'Spaces shaped by light. Architecture and interior studio founded by Raza Jan in 2007.',
+    description: 'Spaces shaped by light. Architecture and interior studio founded by Syed Raza Jan in 2017.',
   },
   alternates: { canonical: '/' },
 };

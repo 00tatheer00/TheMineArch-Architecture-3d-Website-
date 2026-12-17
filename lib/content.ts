@@ -4,9 +4,9 @@ import type { SiteSettings } from './types';
 
 export const site = {
   name: 'TheMineArch',
-  founder: 'Raza Jan',
+  founder: 'Syed Raza Jan',
   founderRole: 'Founder & Principal Architect',
-  founded: 2007,
+  founded: 2017,
   // CONFIRM: carried over from the prototype
   email: 'contact@theminearch.com',
   phone: '(+706) 898-0751',
@@ -36,7 +36,7 @@ export const heroSlides = [
 ];
 
 export const statement =
-  'TheMineArch is an architecture and interior studio led by Raza Jan. Since 2007 we have shaped homes, workplaces and gardens where light and proportion do the talking.';
+  'TheMineArch is an architecture and interior studio led by Syed Raza Jan. Since 2017 we have shaped homes, workplaces and gardens where light and proportion do the talking.';
 
 export type Project = {
   slug: string;
