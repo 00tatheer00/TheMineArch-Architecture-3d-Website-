@@ -1,4 +1,6 @@
-// All site copy lives here. Items marked CONFIRM are placeholders — replace before launch.
+// Built-in copy. Studio details, projects and hero slides are edited in the admin panel (Supabase);
+// the values here are the fallback when Supabase is not connected. Items marked CONFIRM are placeholders.
+import type { SiteSettings } from './types';
 
 export const site = {
   name: 'TheMineArch',
@@ -125,3 +127,19 @@ export const services = [
 // CONFIRM: founder words drafted for layout
 export const founderQuote =
   'Architecture is patience — the patience to get every detail right, and the courage to leave out everything else.';
+
+/** Fallback studio details (the admin panel's “Studio details” tab overrides these). */
+export const defaultSettings: SiteSettings = {
+  email: site.email,
+  phone: site.phone,
+  whatsapp: '',
+  address: site.address,
+  city: site.city,
+  timezone: site.timezone,
+  socials: site.socials,
+  founder: site.founder,
+  founderRole: site.founderRole,
+  founderQuote,
+  founderImage: '/images/about-bg.jpg',
+  statement,
+};

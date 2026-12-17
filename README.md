@@ -61,6 +61,8 @@ Saving in the admin panel updates the live site immediately.
   title, caption, show/hide, drag to reorder. The home page carousel shows them in that order.
 - **Projects**: title, page URL, discipline, location, year, a one-to-two-line summary, cover photo + alt text,
   gallery (multi-upload, drag to reorder), up to four facts, *Featured* (big stacking cards) and *Published*.
+- **Studio details**: email, phone, WhatsApp, address, city + time zone (footer clock), social links, founder name,
+  role, quote and photo, and the studio statement under the hero. (Existing projects: run `supabase/settings.sql` once.)
 - Photos are resized in the browser before upload (long edge 2400 px, JPEG), so the site stays fast.
   Replaced or deleted photos are removed from storage.
 
@@ -70,8 +72,8 @@ back to the built-in content in `lib/content.ts`, so it never renders empty.
 
 ## Editing content
 
-Projects and hero slides come from the admin panel. Other copy (contact details, services, founder quote) is in
-**`lib/content.ts`**; entries marked `CONFIRM` are placeholders to replace before launch.
+Projects, hero slides and studio details come from the admin panel. The services list and the built-in fallbacks are
+in **`lib/content.ts`**.
 
 - `components/Motion.tsx`: cursor, page curtain, preloader, rolling text
 

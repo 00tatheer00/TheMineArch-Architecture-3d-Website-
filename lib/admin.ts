@@ -30,7 +30,7 @@ async function prepare(file: File, max: number): Promise<Blob> {
 }
 
 /** Uploads a photo to Supabase Storage and returns its public URL. */
-export async function uploadImage(file: File, folder: 'hero' | 'projects', max = 2400): Promise<string> {
+export async function uploadImage(file: File, folder: 'hero' | 'projects' | 'site', max = 2400): Promise<string> {
   if (!file.type.startsWith('image/')) throw new Error(`${file.name} is not an image`);
   const blob = await prepare(file, max);
   const path = `${folder}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}.jpg`;

@@ -2,20 +2,32 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from '@/lib/motion';
-import { nav, site } from '@/lib/content';
+import { nav, site as base } from '@/lib/content';
+import { useSite } from './SiteSettings';
 import { TLink } from './Motion';
 
+/** Falls back to UTC if the admin typed an unknown time zone. */
+function validTz(tz: string) {
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: tz });
+    return tz;
+  } catch {
+    return 'UTC';
+  }
+}
+
 export default function Footer() {
+  const site = useSite();
   const [time, setTime] = useState('');
   const word = useRef<HTMLDivElement>(null);
   useInView(word, undefined, '0px');
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: site.timezone });
+    const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: validTz(site.timezone) });
     const tick = () => setTime(fmt.format(new Date()));
     tick();
     const id = setInterval(tick, 15000);
     return () => clearInterval(id);
-  }, []);
+  }, [site.timezone]);
 
   return (
     <footer className="footer rule">
@@ -31,13 +43,14 @@ export default function Footer() {
           </div>
           <div>
             <p className="footer__h">Follow</p>
-            <ul>{site.socials.map((s) => <li key={s.label}><a className="link-u" href={s.href}>{s.label}</a></li>)}</ul>
+            <ul>{site.socials.filter((s) => s.href && s.href !== '#').map((s) => <li key={s.label}><a className="link-u" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
           </div>
           <div>
             <p className="footer__h">Enquiries</p>
             <ul>
               <li><a className="link-u" href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li>{site.phone}</li>
+              <li><a className="link-u" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></li>
+              {site.whatsapp && <li><a className="link-u" href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">WhatsApp</a></li>}
             </ul>
           </div>
         </div>
@@ -55,7 +68,7 @@ export default function Footer() {
       </div>
       <div className="wrap">
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} TheMineArch. Founded by {site.founder}, {site.founded}.</span>
+          <span>© {new Date().getFullYear()} TheMineArch. Founded by {site.founder}, {base.founded}.</span>
           <a href="#top" className="link-u">Back to top ↑</a>
         </div>
       </div>

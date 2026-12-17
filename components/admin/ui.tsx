@@ -84,7 +84,7 @@ export function ImageField({
   label, hint, value, onChange, folder, required, max,
 }: {
   label: string; hint?: string; value: string | null; onChange: (url: string | null) => void;
-  folder: 'hero' | 'projects'; required?: boolean; max?: number;
+  folder: 'hero' | 'projects' | 'site'; required?: boolean; max?: number;
 }) {
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);

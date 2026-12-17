@@ -3,13 +3,15 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { statement, services } from '@/lib/content';
+import { services } from '@/lib/content';
+import { useSite } from './SiteSettings';
 import { prefersReduced } from '@/lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** One line about the studio (words light up as you scroll), then a velocity-aware marquee. */
 export default function Intro() {
+  const { statement } = useSite();
   const text = useRef<HTMLParagraphElement>(null);
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -44,7 +46,7 @@ export default function Intro() {
       });
     }, section);
     return () => ctx.revert();
-  }, []);
+  }, [statement]);
 
   const words = services.map((s) => s.title);
 

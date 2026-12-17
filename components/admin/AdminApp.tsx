@@ -6,9 +6,10 @@ import { browserClient, supabaseConfigured } from '@/lib/supabase';
 import Logo from '../Logo';
 import SlidesManager from './SlidesManager';
 import ProjectsManager from './ProjectsManager';
+import SettingsManager from './SettingsManager';
 import { ToastProvider } from './ui';
 
-type Tab = 'hero' | 'projects';
+type Tab = 'hero' | 'projects' | 'studio';
 
 export default function AdminApp() {
   const [session, setSession] = useState<Session | null>(null);
@@ -49,7 +50,7 @@ function Dashboard({ email }: { email: string }) {
   const [tab, setTab] = useState<Tab>('hero');
   useEffect(() => {
     const h = window.location.hash.slice(1);
-    if (h === 'projects' || h === 'hero') setTab(h);
+    if (h === 'projects' || h === 'hero' || h === 'studio') setTab(h);
   }, []);
   const pick = useCallback((t: Tab) => {
     setTab(t);
@@ -68,6 +69,9 @@ function Dashboard({ email }: { email: string }) {
           <button className={tab === 'projects' ? 'is-on' : ''} onClick={() => pick('projects')}>
             <svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" /></svg>Projects
           </button>
+          <button className={tab === 'studio' ? 'is-on' : ''} onClick={() => pick('studio')}>
+            <svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12M9 21v-6h6v6" /></svg>Studio details
+          </button>
         </nav>
         <div className="adm-side__foot">
           <a href="/" target="_blank" rel="noreferrer" className="adm-link">View site ↗</a>
@@ -75,7 +79,7 @@ function Dashboard({ email }: { email: string }) {
           <button className="adm-link" onClick={() => browserClient().auth.signOut()}>Sign out</button>
         </div>
       </aside>
-      <main className="adm-main">{tab === 'hero' ? <SlidesManager /> : <ProjectsManager />}</main>
+      <main className="adm-main">{tab === 'hero' ? <SlidesManager /> : tab === 'projects' ? <ProjectsManager /> : <SettingsManager />}</main>
     </div>
   );
 }

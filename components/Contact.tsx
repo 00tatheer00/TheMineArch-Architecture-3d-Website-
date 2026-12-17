@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { Roll } from './Motion';
-import { site } from '@/lib/content';
+import { useSite } from './SiteSettings';
 import { Arrow } from './Icons';
 
 const TYPES = ['Architecture', 'Interior', 'Landscape', 'Building'];
 
 export default function Contact() {
+  const site = useSite();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -43,6 +44,9 @@ export default function Contact() {
           </a>
           <dl className="contact__list" data-reveal>
             <div><dt>Phone</dt><dd><a className="link-u" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></dd></div>
+            {site.whatsapp && (
+              <div><dt>WhatsApp</dt><dd><a className="link-u" href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noreferrer">Message us</a></dd></div>
+            )}
             <div><dt>Studio</dt><dd>{site.address}</dd></div>
           </dl>
         </div>

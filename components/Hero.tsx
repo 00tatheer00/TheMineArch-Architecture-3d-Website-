@@ -9,7 +9,8 @@ import { prefersReduced } from '@/lib/motion';
 import type { HeroSlide } from '@/lib/types';
 import { Arrow, Moon, Sun } from './Icons';
 import { Roll } from './Motion';
-import { site } from '@/lib/content';
+import { site as base } from '@/lib/content';
+import { useSite } from './SiteSettings';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,6 +38,7 @@ function Slide({ s, state, first }: { s: HeroSlide; state: 'active' | 'leaving' 
 }
 
 export default function Hero({ slides }: { slides: HeroSlide[] }) {
+  const site = useSite();
   const root = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
@@ -183,8 +185,8 @@ export default function Hero({ slides }: { slides: HeroSlide[] }) {
 
       <div className="hero__ui wrap">
         <div className="hero__meta intro-in" style={d(0.3)}>
-          <span className="label"><i /> Architecture &amp; Interiors — Est. {site.founded}</span>
-          <span className="label hero__coords">{site.coords}</span>
+          <span className="label"><i /> Architecture &amp; Interiors — Est. {base.founded}</span>
+          <span className="label hero__coords">{site.city}</span>
         </div>
 
         <div className="hero__title">
@@ -194,7 +196,7 @@ export default function Hero({ slides }: { slides: HeroSlide[] }) {
             <span className="intro-line"><span style={d(0.39)}>built to <em>last.</em></span></span>
           </h1>
           <div className="hero__sub intro-in" style={d(0.7)}>
-            <p>Architecture and interiors by {site.founder}, since {site.founded}.</p>
+            <p>Architecture and interiors by {site.founder}, since {base.founded}.</p>
             <a href="#work" className="btn btn--light" data-magnetic><Roll>Explore our work</Roll><Arrow /></a>
           </div>
         </div>

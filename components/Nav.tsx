@@ -5,9 +5,11 @@ import Logo from './Logo';
 import DayNight from './DayNight';
 import { Arrow } from './Icons';
 import { Roll, TLink } from './Motion';
-import { nav, site } from '@/lib/content';
+import { nav } from '@/lib/content';
+import { useSite } from './SiteSettings';
 
 export default function Nav() {
+  const site = useSite();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);

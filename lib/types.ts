@@ -54,3 +54,21 @@ export type SlideRow = {
 };
 
 export const DISCIPLINES = ['Architecture', 'Interior', 'Landscape', 'Workplace', 'Building'] as const;
+
+/** Studio details edited in the admin panel (one row in public.settings). */
+export type SiteSettings = {
+  email: string;
+  phone: string;
+  whatsapp: string; // digits with country code, e.g. 923001234567; empty hides it
+  address: string;
+  city: string;
+  timezone: string; // IANA name for the footer clock, e.g. Asia/Karachi
+  socials: { label: string; href: string }[];
+  founder: string;
+  founderRole: string;
+  founderQuote: string;
+  founderImage: string;
+  statement: string;
+};
+
+export const SOCIALS = ['Instagram', 'LinkedIn', 'Behance', 'Facebook', 'YouTube', 'Pinterest'] as const;

@@ -1,7 +1,7 @@
 import 'server-only';
-import { projects as fallbackProjects, heroSlides as fallbackHero } from './content';
+import { projects as fallbackProjects, heroSlides as fallbackHero, defaultSettings } from './content';
 import { serverClient, supabaseConfigured } from './supabase';
-import type { HeroSlide, Project, ProjectRow, SlideRow } from './types';
+import type { HeroSlide, Project, ProjectRow, SiteSettings, SlideRow } from './types';
 
 /**
  * Content for the public site. Comes from Supabase (published rows, in admin order);
@@ -56,3 +56,21 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
   }
   return (data as SlideRow[]).map((r) => ({ id: r.id, title: r.title, caption: r.caption, day: r.day_url, night: r.night_url }));
 }
+
+/** Studio details: saved values over the built-in defaults (empty fields fall back too). */
+export async function getSettings(): Promise<SiteSettings> {
+  if (!supabaseConfigured) return defaultSettings;
+  const { data, error } = await serverClient().from('settings').select('data').eq('id', 1).maybeSingle();
+  if (error) {
+    console.error('[data] settings:', error.message);
+    return defaultSettings;
+  }
+  const saved = (data?.data ?? {}) as Partial<SiteSettings>;
+  const merged = { ...defaultSettings };
+  for (const k of Object.keys(saved) as (keyof SiteSettings)[]) {
+    const v = saved[k];
+    if (k === 'socials' ? Array.isArray(v) : typeof v === 'string' && v.trim() !== '') (merged as Record<string, unknown>)[k] = v;
+  }
+  return merged;
+}
+

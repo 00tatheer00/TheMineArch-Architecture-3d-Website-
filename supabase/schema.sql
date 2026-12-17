@@ -129,6 +129,41 @@ values
    '[{"label":"Area","value":"85 m²"},{"label":"Scope","value":"Interior"}]', false, 4)
 on conflict (slug) do nothing;
 
+-- ---------------------------------------------------------------- studio details
+-- (same as supabase/settings.sql)
+create table if not exists public.settings (
+  id integer primary key default 1 check (id = 1),   -- exactly one row
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+drop trigger if exists settings_touch on public.settings;
+create trigger settings_touch before update on public.settings for each row execute function public.touch_updated_at();
+
+grant select on public.settings to anon, authenticated;
+grant insert, update on public.settings to authenticated;
+
+alter table public.settings enable row level security;
+drop policy if exists "public reads settings" on public.settings;
+create policy "public reads settings" on public.settings for select using (true);
+drop policy if exists "admins write settings" on public.settings;
+create policy "admins write settings" on public.settings for all using (public.is_admin()) with check (public.is_admin());
+
+insert into public.settings (id, data) values (1, '{
+  "email": "contact@theminearch.com",
+  "phone": "(+706) 898-0751",
+  "whatsapp": "",
+  "address": "69 Queen St, Melbourne, Australia",
+  "city": "Melbourne",
+  "timezone": "Australia/Melbourne",
+  "socials": [{"label": "Instagram", "href": ""}, {"label": "LinkedIn", "href": ""}, {"label": "Behance", "href": ""}],
+  "founder": "Raza Jan",
+  "founderRole": "Founder & Principal Architect",
+  "founderQuote": "Architecture is patience — the patience to get every detail right, and the courage to leave out everything else.",
+  "founderImage": "/images/about-bg.jpg",
+  "statement": "TheMineArch is an architecture and interior studio led by Raza Jan. Since 2007 we have shaped homes, workplaces and gardens where light and proportion do the talking."
+}'::jsonb) on conflict (id) do nothing;
+
 -- ---------------------------------------------------------------- make yourself an admin
 -- 1) Supabase → Authentication → Users → "Add user" (email + password, auto-confirm).
 -- 2) Then run (with that email):
