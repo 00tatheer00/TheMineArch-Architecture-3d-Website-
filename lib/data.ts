@@ -1,6 +1,7 @@
 import 'server-only';
 import { projects as fallbackProjects, heroSlides as fallbackHero, defaultSettings } from './content';
 import { serverClient, supabaseConfigured } from './supabase';
+import { categoryOf } from './categories';
 import type { HeroSlide, Project, ProjectRow, ServiceKey, SiteSettings, SlideRow } from './types';
 
 /**
@@ -16,6 +17,7 @@ const fromRow = (r: ProjectRow): Project => ({
   place: r.place,
   year: r.year,
   discipline: r.discipline,
+  category: categoryOf(r.discipline),
   image: r.cover_url,
   alt: r.cover_alt || r.title,
   summary: r.summary,
@@ -24,7 +26,7 @@ const fromRow = (r: ProjectRow): Project => ({
   featured: r.featured,
 });
 
-const fallback: Project[] = fallbackProjects.map((p) => ({ ...p, gallery: [], featured: Boolean(p.featured) }));
+const fallback: Project[] = fallbackProjects.map((p) => ({ ...p, category: categoryOf(p.discipline), gallery: [], featured: Boolean(p.featured) }));
 const fallbackSlides: HeroSlide[] = fallbackHero;
 
 export async function getProjects(): Promise<Project[]> {

@@ -31,7 +31,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const i = projects.findIndex((x) => x.slug === slug);
   if (i < 0) notFound();
   const project = projects[i];
-  const next = projects[(i + 1) % projects.length];
+  // "Next project" stays in the same category when there is another one
+  const same = projects.filter((x) => x.category === project.category);
+  const pool = same.length > 1 ? same : projects;
+  const next = pool[(pool.indexOf(project) + 1) % pool.length];
   return (
     <>
       <Nav />

@@ -18,10 +18,11 @@ and the whole site's theme fades with it.
   The choice is remembered; the default follows the visitor's local time
 - The starter courtyard slide: night photo from Unsplash (Unsplash License), day frame relit from it with `scripts/make_day.py`
 - **Selected work**: full-bleed project cards that stack as you scroll
-- **Project pages** (`/work/[slug]`): big title, two lines of facts, photos, and a "next project" link
+- **Project pages** (`/work/[slug]`): big title, facts, photos; back link to its category and a "next project" in the same category
 - **Page curtain** between pages, a short **preloader** on the first visit, a **custom cursor** ("View" / "Open" / "Next"),
   **magnetic buttons** and **rolling text** on links
-- **Services** (Architecture, Interiors, Visualization): line-drawn icons; on hover the service photo rises behind the text
+- **Services = categories** (Architecture, Interiors, Visualization): photo cards; each opens its own page
+  (`/services/architecture`, `/services/interiors`, `/services/visualization`) listing that category's projects
 - Founder's note, **contact form** with a validated API route, and a live studio clock in the footer
 
 ## Run
@@ -58,7 +59,7 @@ Saving in the admin panel updates the live site immediately.
 
 - **Hero slides**: day photo + optional night photo of the same view (without one, night mode darkens the day photo),
   title, caption, show/hide, drag to reorder. The home page carousel shows them in that order.
-- **Projects**: title, page URL, discipline, location, year, a one-to-two-line summary, cover photo + alt text,
+- **Projects**: title, page URL, category (which service page it is listed on), location, year, a one-to-two-line summary, cover photo + alt text,
   gallery (multi-upload, drag to reorder), up to four facts, *Featured* (big stacking cards) and *Published*.
 - **Studio details**: email, phone, WhatsApp, address, city + time zone (footer clock), social links, founder name,
   role, quote and photo, and each service card (title, one line, photo). (Existing projects: run `supabase/settings.sql` once.)

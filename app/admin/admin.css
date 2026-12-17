@@ -67,7 +67,13 @@ body:has(.adm) { background: #f4f2ee; }
 .adm-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 24px; }
 .adm-head h1 { font-size: 30px; font-weight: 500; letter-spacing: -0.035em; }
 .adm-head p { max-width: 620px; margin-top: 4px; }
-.adm-search { margin-bottom: 14px; max-width: 360px; }
+.adm-filter { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.adm-search { max-width: 300px; }
+.adm-tabs { display: flex; gap: 4px; padding: 4px; background: #e9e5dd; border-radius: 999px; }
+.adm-tabs button { height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 500; color: var(--a-ink-2); }
+.adm-tabs button:hover { color: var(--a-ink); }
+.adm-tabs button.is-on { background: #fff; color: var(--a-ink); box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.3); }
+.adm-tabs sup { font-size: 10px; margin-left: 3px; opacity: 0.6; }
 
 /* list */
 .adm-list { list-style: none; display: grid; gap: 8px; }

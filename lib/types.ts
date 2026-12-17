@@ -8,6 +8,8 @@ export type Project = {
   place: string;
   year: string;
   discipline: string;
+  /** Which service the project belongs to (derived from `discipline`). */
+  category: ServiceKey;
   image: string;
   alt: string;
   summary: string;
@@ -53,7 +55,6 @@ export type SlideRow = {
   published: boolean;
 };
 
-export const DISCIPLINES = ['Architecture', 'Interior', 'Visualization', 'Workplace'] as const;
 
 /** Studio details edited in the admin panel (one row in public.settings). */
 export type SiteSettings = {

@@ -5,15 +5,19 @@ import type { CSSProperties } from 'react';
 import type { Project } from '@/lib/types';
 import { ArrowUR } from './Icons';
 import { Roll, TLink } from './Motion';
+import { useSite } from './SiteSettings';
+import { slugOf } from '@/lib/categories';
 
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties;
 
 /** A project page: big title, two lines of facts, the photos — and the next project. */
 export default function ProjectView({ project: p, next }: { project: Project; next: Project }) {
+  const { serviceText } = useSite();
+  const cat = serviceText[p.category].title;
   return (
     <article className="pv" id="top">
       <header className="wrap pv__head">
-        <TLink href="/#work" className="pv__back"><Roll>← All projects</Roll></TLink>
+        <TLink href={`/services/${slugOf(p.category)}`} title={cat} className="pv__back"><Roll>{`← ${cat}`}</Roll></TLink>
         <h1 className="display pv__title">
           {p.title.split(' ').map((w, i) => (
             <span key={i}>
@@ -24,7 +28,7 @@ export default function ProjectView({ project: p, next }: { project: Project; ne
         <dl className="pv__facts intro-in" style={d(0.5)}>
           <div><dt className="label">Location</dt><dd>{p.place}</dd></div>
           <div><dt className="label">Year</dt><dd>{p.year}</dd></div>
-          <div><dt className="label">Discipline</dt><dd>{p.discipline}</dd></div>
+          <div><dt className="label">Category</dt><dd><TLink href={`/services/${slugOf(p.category)}`} title={cat} className="link-u">{cat}</TLink></dd></div>
           {p.facts.map((f) => (
             <div key={f.label}><dt className="label">{f.label}</dt><dd>{f.value}</dd></div>
           ))}

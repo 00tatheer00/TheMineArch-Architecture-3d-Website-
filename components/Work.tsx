@@ -7,11 +7,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Project } from '@/lib/types';
 import { ArrowUR } from './Icons';
 import { TLink } from './Motion';
+import { useSite } from './SiteSettings';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** Selected work: full-bleed project cards that stack as you scroll. */
 export default function Work({ projects: featured }: { projects: Project[] }) {
+  const { serviceText } = useSite();
   const stack = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function Work({ projects: featured }: { projects: Project[] }) {
               <div className="scard__dim" />
               <div className="scard__top">
                 <span>({String(i + 1).padStart(2, '0')})</span>
-                <span>{p.discipline}</span>
+                <span>{serviceText[p.category].title}</span>
               </div>
               <div className="scard__info">
                 <div>

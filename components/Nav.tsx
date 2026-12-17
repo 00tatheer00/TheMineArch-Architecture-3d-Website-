@@ -13,6 +13,26 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  // Highlight the section in view (home page only — elsewhere the targets don't exist).
+  useEffect(() => {
+    const els = nav.map((n) => document.getElementById(n.href.split('#')[1])).filter(Boolean) as HTMLElement[];
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(`/#${e.target.id}`);
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    const top = () => window.scrollY < window.innerHeight * 0.5 && setActive('');
+    window.addEventListener('scroll', top, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', top);
+    };
+  }, []);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -51,11 +71,13 @@ export default function Nav() {
   return (
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
-        <div className="wrap nav__inner intro-in">
+        <div className="nav__inner intro-in">
           <TLink href="/#top" aria-label="TheMineArch — home"><Logo /></TLink>
           <nav className="nav__links" aria-label="Primary">
             {nav.map((n) => (
-              <TLink key={n.href} href={n.href}><Roll>{n.label}</Roll></TLink>
+              <TLink key={n.href} href={n.href} className={active === n.href ? 'is-active' : undefined} aria-current={active === n.href ? 'location' : undefined}>
+                <Roll>{n.label}</Roll>
+              </TLink>
             ))}
           </nav>
           <div className="nav__right">

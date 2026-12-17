@@ -4,15 +4,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { browserClient } from '@/lib/supabase';
 import { refreshSite, removeImage, slugify } from '@/lib/admin';
-import { DISCIPLINES, type ProjectRow } from '@/lib/types';
+import type { ProjectRow, ServiceKey } from '@/lib/types';
+import { CATEGORIES, categoryOf } from '@/lib/categories';
 import { Drawer, Empty, Field, GalleryField, ImageField, SortableList, Toggle, useToast } from './ui';
 
 type Draft = Omit<ProjectRow, 'id' | 'position'> & { id?: string; slugTouched?: boolean };
 const blank: Draft = {
-  slug: '', title: '', place: '', year: String(new Date().getFullYear()), discipline: 'Interior', summary: '',
+  slug: '', title: '', place: '', year: String(new Date().getFullYear()), discipline: 'interior', summary: '',
   cover_url: '', cover_alt: '', gallery: [], facts: [{ label: 'Area', value: '' }, { label: 'Scope', value: '' }],
   featured: false, published: true,
 };
+const catLabel = (d: string) => CATEGORIES.find((c) => c.key === categoryOf(d))!.label;
 const urlsOf = (d: Draft) => [d.cover_url, ...d.gallery.map((g) => g.url)].filter(Boolean);
 
 export default function ProjectsManager() {
@@ -20,6 +22,7 @@ export default function ProjectsManager() {
   const [edit, setEdit] = useState<{ draft: Draft; original: Draft } | null>(null);
   const [saving, setSaving] = useState(false);
   const [query, setQuery] = useState('');
+  const [cat, setCat] = useState<'all' | ServiceKey>('all');
   const toast = useToast();
   const sb = browserClient();
 
@@ -32,8 +35,12 @@ export default function ProjectsManager() {
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return !rows || !q ? rows : rows.filter((r) => `${r.title} ${r.place} ${r.discipline}`.toLowerCase().includes(q));
-  }, [rows, query]);
+    if (!rows) return rows;
+    return rows.filter(
+      (r) => (cat === 'all' || categoryOf(r.discipline) === cat) && (!q || `${r.title} ${r.place} ${catLabel(r.discipline)}`.toLowerCase().includes(q)),
+    );
+  }, [rows, query, cat]);
+  const filtered = Boolean(query.trim()) || cat !== 'all';
 
   const done = async (msg: string) => {
     await load();
@@ -50,7 +57,7 @@ export default function ProjectsManager() {
     if (!slug) return toast('The URL name needs letters or numbers.', 'err');
     setSaving(true);
     const body = {
-      slug, title: d.title.trim(), place: d.place.trim(), year: d.year.trim(), discipline: d.discipline,
+      slug, title: d.title.trim(), place: d.place.trim(), year: d.year.trim(), discipline: categoryOf(d.discipline),
       summary: d.summary.trim(), cover_url: d.cover_url, cover_alt: d.cover_alt.trim(),
       gallery: d.gallery.map((g) => ({ url: g.url, alt: g.alt.trim() })),
       facts: d.facts.filter((f) => f.label.trim() && f.value.trim()).map((f) => ({ label: f.label.trim(), value: f.value.trim() })),
@@ -107,30 +114,40 @@ export default function ProjectsManager() {
       <header className="adm-head">
         <div>
           <h1>Projects</h1>
-          <p className="adm-muted">Featured projects show as the large stacking cards; every published project is in the list and gets its own page.</p>
+          <p className="adm-muted">Each project belongs to one service (Architecture, Interiors or Visualization) and is listed on that service’s page. Featured ones also show as the large cards on the home page.</p>
         </div>
         <button className="adm-btn adm-btn--primary" onClick={() => setEdit({ draft: { ...blank, facts: blank.facts.map((f) => ({ ...f })) }, original: { ...blank } })}>+ Add project</button>
       </header>
 
-      {rows && rows.length > 6 && (
-        <input className="adm-search" placeholder="Search projects…" value={query} onChange={(e) => setQuery(e.target.value)} />
+      {rows && rows.length > 0 && (
+        <div className="adm-filter">
+          <div className="adm-tabs" role="group" aria-label="Category">
+            {[{ key: 'all' as const, label: 'All' }, ...CATEGORIES].map((c) => (
+              <button key={c.key} className={cat === c.key ? 'is-on' : ''} aria-pressed={cat === c.key} onClick={() => setCat(c.key)}>
+                {c.label}
+                <sup>{c.key === 'all' ? rows.length : rows.filter((r) => categoryOf(r.discipline) === c.key).length}</sup>
+              </button>
+            ))}
+          </div>
+          {rows.length > 6 && <input className="adm-search" placeholder="Search projects…" value={query} onChange={(e) => setQuery(e.target.value)} />}
+        </div>
       )}
 
       {shown === null ? (
         <div className="adm-center adm-center--inline"><span className="adm-spin" /></div>
       ) : shown.length === 0 ? (
-        <Empty>{query ? 'No project matches.' : 'No projects yet. Add your first one.'}</Empty>
+        <Empty>{filtered ? 'No project in this view.' : 'No projects yet. Add your first one.'}</Empty>
       ) : (
         <SortableList
           items={shown}
-          onReorder={query ? () => toast('Clear the search to reorder.', 'err') : reorder}
+          onReorder={filtered ? () => toast('Show “All” (and clear the search) to reorder.', 'err') : reorder}
           render={(r, i, tools) => (
             <>
               {tools}
               <span className="adm-thumbs"><img src={r.cover_url} alt="" /></span>
               <span className="adm-row__main">
                 <b>{r.title}</b>
-                <span className="adm-muted">{[r.discipline, r.place, r.year].filter(Boolean).join(' · ')} · {r.gallery?.length ?? 0} photos</span>
+                <span className="adm-muted">{[catLabel(r.discipline), r.place, r.year].filter(Boolean).join(' · ')} · {r.gallery?.length ?? 0} photos</span>
                 <a className="adm-muted adm-url" href={`/work/${r.slug}`} target="_blank" rel="noreferrer">/work/{r.slug} ↗</a>
               </span>
               <span className="adm-row__badges">
@@ -138,7 +155,7 @@ export default function ProjectsManager() {
                 <button className={`adm-badge${r.published ? ' is-on' : ''}`} onClick={() => flip(r, 'published')} title="Click to toggle">{r.published ? 'Published' : 'Hidden'}</button>
               </span>
               <span className="adm-row__actions">
-                <button className="adm-btn" onClick={() => setEdit({ draft: { ...r, slugTouched: true, gallery: [...(r.gallery ?? [])], facts: (r.facts ?? []).map((f) => ({ ...f })) }, original: { ...r } })}>Edit</button>
+                <button className="adm-btn" onClick={() => setEdit({ draft: { ...r, discipline: categoryOf(r.discipline), slugTouched: true, gallery: [...(r.gallery ?? [])], facts: (r.facts ?? []).map((f) => ({ ...f })) }, original: { ...r } })}>Edit</button>
                 <button className="adm-icon adm-icon--danger" aria-label="Delete" onClick={() => remove(r)}>🗑</button>
               </span>
             </>
@@ -164,9 +181,9 @@ export default function ProjectsManager() {
             <input value={d.slug} onChange={(e) => set({ slug: e.target.value, slugTouched: true })} />
           </Field>
           <div className="adm-three">
-            <Field label="Discipline">
-              <select value={d.discipline} onChange={(e) => set({ discipline: e.target.value })}>
-                {DISCIPLINES.map((x) => <option key={x}>{x}</option>)}
+            <Field label="Category" hint="The service page it is listed on.">
+              <select value={categoryOf(d.discipline)} onChange={(e) => set({ discipline: e.target.value })}>
+                {CATEGORIES.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
               </select>
             </Field>
             <Field label="Location"><input value={d.place} maxLength={60} placeholder="City, Country" onChange={(e) => set({ place: e.target.value })} /></Field>
