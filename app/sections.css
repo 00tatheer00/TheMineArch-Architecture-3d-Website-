@@ -280,3 +280,10 @@ body::before {
 .pv__next strong { font-size: clamp(3rem, 9vw, 9rem); font-weight: 500; letter-spacing: -0.055em; line-height: 0.9; }
 .pv__next svg { position: absolute; right: var(--pad); bottom: clamp(30px, 5vw, 64px); width: clamp(40px, 6vw, 90px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.2; transition: transform 0.8s var(--ease); }
 .pv__next:hover svg { transform: rotate(45deg); }
+
+/* Project gallery (from the admin panel): two columns, every third photo full width */
+.pv__gallery { display: grid; gap: 12px; margin-top: clamp(50px, 7vw, 110px); }
+@media (min-width: 900px) {
+  .pv__gallery { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .pv__gallery .pv__shot:nth-child(3n + 1) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}

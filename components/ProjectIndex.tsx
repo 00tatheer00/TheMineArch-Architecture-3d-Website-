@@ -1,20 +1,19 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { projects } from '@/lib/content';
+import type { Project } from '@/lib/types';
 import { ArrowUR } from './Icons';
 import { TLink } from './Motion';
 
-const FILTERS = ['All', ...new Set(projects.map((p) => p.discipline))];
-
 /** Every project as a list; on hover the photo follows the cursor (and tilts with its speed). */
-export default function ProjectIndex() {
+export default function ProjectIndex({ projects }: { projects: Project[] }) {
+  const FILTERS = useMemo(() => ['All', ...new Set(projects.map((p) => p.discipline))], [projects]);
   const [filter, setFilter] = useState('All');
   const [hover, setHover] = useState<string | null>(null);
   const preview = useRef<HTMLDivElement>(null);
   const counts = useMemo(
     () => Object.fromEntries(FILTERS.map((f) => [f, f === 'All' ? projects.length : projects.filter((p) => p.discipline === f).length])),
-    [],
+    [FILTERS, projects],
   );
 
   useEffect(() => {

@@ -155,15 +155,55 @@ html:not(.seen) .hero { --pre: 0.9s; }
 .photo { position: absolute; inset: 0; z-index: -1; }
 .photo__par { position: absolute; inset: -6% -3%; will-change: transform; }
 .photo__tilt { position: absolute; inset: 0; }
-.photo__zoom { position: absolute; inset: 0; animation: photo-in 2.2s var(--ease) backwards calc(var(--pre) + 0.05s); }
-@keyframes photo-in { from { transform: scale(1.12); opacity: 0.4; } }
 .photo__img { object-fit: cover; object-position: var(--focus, 50% 55%); }
-/* day → night: dusk fades in (sky darkens), then the lit night render takes over */
-.photo__img--dusk, .photo__img--night { opacity: 0; }
-.photo__img--dusk { transition: opacity 1.6s var(--ease-mode) 1.2s; }
-.photo__img--night { transition: opacity 1.2s ease; }
-[data-theme='night'] .photo__img--dusk { opacity: 1; transition: opacity 1.7s var(--ease-mode); }
-[data-theme='night'] .photo__img--night { opacity: 1; transition: opacity 1.5s ease 1.55s; }
+
+/* carousel: the incoming slide fades in over the outgoing one while easing out of a slow zoom */
+.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+.slide.is-active { opacity: 1; visibility: visible; z-index: 2; animation: slide-fade 1.2s var(--ease-mode) backwards; }
+.slide.is-leaving { opacity: 1; visibility: visible; z-index: 1; }
+.slide__zoom { position: absolute; inset: 0; }
+.slide.is-active .slide__zoom { animation: slide-zoom 2.6s var(--ease) backwards; }
+.slide.is-leaving .slide__zoom { transform: scale(1.04); transition: transform 1.4s var(--ease); }
+@keyframes slide-fade { from { opacity: 0; } }
+@keyframes slide-zoom { from { transform: scale(1.1); } }
+
+/* day → night: blue hour first (the day photo dimmed and cooled), then the night photo with its lights on */
+.photo__dusk, .photo__night { position: absolute; inset: 0; opacity: 0; }
+.photo__dusk::after { content: ''; position: absolute; inset: 0; background: rgba(16, 32, 78, 0.3); }
+.photo__img--dim { filter: brightness(0.5) saturate(0.6); }
+.photo__img--dark { filter: brightness(0.32) saturate(0.75) contrast(1.05); }
+.photo__night.is-fallback::after { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 45% at 50% 62%, rgba(255, 175, 95, 0.2), transparent 70%), rgba(8, 16, 40, 0.3); }
+.photo__dusk { transition: opacity 1.6s var(--ease-mode) 1.2s; }
+.photo__night { transition: opacity 1.2s ease; }
+[data-theme='night'] .photo__dusk { opacity: 1; transition: opacity 1.7s var(--ease-mode); }
+[data-theme='night'] .photo__night { opacity: 1; transition: opacity 1.5s ease 1.55s; }
+
+/* carousel controls */
+.hero__side { display: grid; gap: 12px; width: 300px; }
+.carousel { display: grid; gap: 10px; }
+.carousel__info { display: flex; gap: 14px; align-items: baseline; animation: car-in 0.9s var(--ease) both; }
+@keyframes car-in { from { opacity: 0; transform: translateY(10px); } }
+.carousel__count { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.carousel__count i { font-style: normal; opacity: 0.6; margin-left: 4px; }
+.carousel__text { display: grid; gap: 2px; min-width: 0; }
+.carousel__text strong { font-weight: 500; font-size: 17px; letter-spacing: -0.02em; line-height: 1.2; }
+.carousel__text span { font-size: 13px; color: var(--ink-2); }
+.carousel__nav { display: flex; align-items: center; gap: 8px; }
+.carousel__bars { flex: 1; display: flex; gap: 6px; }
+.bar { position: relative; flex: 1; height: 22px; }
+.bar::before, .bar i { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 2px; border-radius: 2px; }
+.bar::before { background: rgba(255, 255, 255, 0.28); }
+.bar i { background: #fff; transform-origin: left; transform: scaleX(0); }
+.bar.is-done i { transform: scaleX(1); }
+.bar.is-on i { animation: bar-fill linear forwards; }
+.is-paused .bar.is-on i { animation-play-state: paused; }
+.no-auto .bar.is-on i { animation: none; transform: scaleX(1); }
+@keyframes bar-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.carousel__btn { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background 0.4s, color 0.4s, border-color 0.4s; }
+.carousel__btn:hover { background: #fff; color: #111; border-color: #fff; }
+.carousel__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.carousel__btn--prev svg { transform: rotate(180deg); }
+
 /* warm sunset wash peaking mid-way, plus a soft light sweep across the façade */
 .photo__glow { position: absolute; inset: 0; opacity: 0; background: radial-gradient(90% 70% at 70% 30%, rgba(255, 170, 100, 0.45), rgba(255, 110, 60, 0.25) 45%, transparent 75%); will-change: opacity; }
 .is-shifting .photo__glow { animation: glow var(--mode-dur) var(--ease-mode); }
@@ -209,7 +249,8 @@ html:not(.seen) .hero { --pre: 0.9s; }
   .hero__meta { grid-column: 1 / -1; }
   .hero__title { grid-column: 1; align-self: end; }
   .hero__title .display { font-size: clamp(3rem, 6.4vw, 8rem); }
-  .render-ctl { grid-column: 2; align-self: end; }
+  .hero__side { grid-column: 2; align-self: end; }
+  .hero__side .render-ctl { width: 100%; }
 }
 
 /* Responsive (nav + hero) ----------------------------------------------- */
@@ -226,6 +267,10 @@ html:not(.seen) .hero { --pre: 0.9s; }
   .hero__ui { grid-template-rows: auto 1fr auto; }
   .hero__title { align-self: end; margin-bottom: 26px; }
   .photo__img { --focus: 40% 62%; }
+  .hero__side { width: 100%; justify-self: stretch; align-self: end; }
+  .hero__side .render-ctl { justify-self: center; }
+  .carousel { padding: 0 4px; }
+  .carousel__btn { width: 36px; height: 36px; }
   .hero__title .display { font-size: clamp(2.7rem, 12.6vw, 5rem); }
   .hero__sub { margin-top: 18px; }
   .render-ctl { align-self: end; justify-self: center; width: min(100%, 300px); padding: 10px; border-radius: 999px; display: flex; align-items: center; gap: 10px; }
@@ -244,7 +289,7 @@ html:not(.seen) .hero { --pre: 0.9s; }
     animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important; transition-delay: 0s !important;
   }
-  body .photo__img--dusk, body .photo__img--night {
+  body .photo__dusk, body .photo__night {
     transition-duration: var(--mode-dur) !important;
   }
   .preloader { display: none; }

@@ -3,8 +3,6 @@ import localFont from 'next/font/local';
 import './globals.css';
 import './sections.css';
 import { themeInitScript } from '@/lib/theme';
-import SmoothScroll from '@/components/SmoothScroll';
-import { Cursor, Curtain, Preloader } from '@/components/Motion';
 
 const sans = localFont({
   src: './fonts/inter-tight.woff2',
@@ -65,11 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <Preloader />
-        <SmoothScroll />
         {children}
-        <Curtain />
-        <Cursor />
       </body>
     </html>
   );

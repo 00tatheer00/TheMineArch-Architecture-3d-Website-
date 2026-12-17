@@ -12,11 +12,11 @@ and the whole site's theme fades with it.
 
 ## Features
 
-- **Photo hero, day → blue hour → night**: three frames of the same photo cross-fade (GPU-composited),
+- **Hero carousel** (slides from the admin panel): autoplay with progress bars, arrows, swipe; pauses off screen
+- **Day → blue hour → night** on every slide: the frames cross-fade (GPU-composited),
   plus a sunset glow, a light sweep, a slow Ken Burns zoom and pointer/scroll parallax.
   The choice is remembered; the default follows the visitor's local time
-- The night photo is from Unsplash (Unsplash License); `scripts/make_day.py` relights it as daylight and
-  `scripts/make_dusk.py` makes the blue-hour frame. Replace `public/images/hero/*.jpg` with the studio's own renders anytime
+- The starter courtyard slide: night photo from Unsplash (Unsplash License), day frame relit from it with `scripts/make_day.py`
 - **Selected work**: full-bleed project cards that stack as you scroll
 - **Project index**: filterable list, the photo follows the cursor and tilts with its speed
 - **Project pages** (`/work/[slug]`): big title, two lines of facts, photos, and a "next project" link
@@ -35,11 +35,42 @@ npm run build && npm start   # production
 
 Deploy by importing the repo in Vercel. No settings needed.
 
+## Admin panel (Supabase)
+
+Hero slides and projects are managed at **`/admin`** and stored in Supabase (database + image storage).
+Saving in the admin panel updates the live site immediately.
+
+**One-time setup**
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. **SQL Editor** → paste [`supabase/schema.sql`](supabase/schema.sql) → **Run**. This creates the tables, security rules,
+   the `media` image bucket, and copies in the current slides and projects.
+3. **Authentication → Users → Add user** with your email and a password (tick *Auto confirm*).
+4. Make that user an admin (SQL Editor):
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+   ```
+5. **Authentication → Sign In / Providers** → turn off *Allow new users to sign up*.
+6. **Vercel → Settings → Environment Variables**: add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   (Supabase → Project Settings → API), then **Redeploy**. Locally, put them in `.env.local` (see `.env.example`).
+
+**What the admin can do**
+
+- **Hero slides**: day photo + optional night photo of the same view (without one, night mode darkens the day photo),
+  title, caption, show/hide, drag to reorder. The home page carousel shows them in that order.
+- **Projects**: title, page URL, discipline, location, year, a one-to-two-line summary, cover photo + alt text,
+  gallery (multi-upload, drag to reorder), up to four facts, *Featured* (big stacking cards) and *Published*.
+- Photos are resized in the browser before upload (long edge 2400 px, JPEG), so the site stays fast.
+  Replaced or deleted photos are removed from storage.
+
+Security: anyone can read published rows; only users listed in `public.admins` can write (Row Level Security),
+and the `/api/revalidate` endpoint checks the same rule. If Supabase is not configured or unreachable, the site falls
+back to the built-in content in `lib/content.ts`, so it never renders empty.
+
 ## Editing content
 
-All copy is in **`lib/content.ts`**: `projects` drives the cards, the index and the project pages
-(`featured: true` puts a project in the stacking cards). Entries marked `CONFIRM` are placeholders to replace
-before launch: contact details, project names, years, facts and photos, and the founder quote.
+Projects and hero slides come from the admin panel. Other copy (contact details, services, founder quote) is in
+**`lib/content.ts`**; entries marked `CONFIRM` are placeholders to replace before launch.
 
 - `components/Motion.tsx`: cursor, page curtain, preloader, rolling text
 
@@ -52,7 +83,7 @@ before launch: contact details, project names, years, facts and photos, and the 
 
 ## Stack
 
-Next.js 16 · React 19 · TypeScript · GSAP + ScrollTrigger · Lenis · Python (Pillow, NumPy) · self-hosted Inter Tight & Instrument Serif
+Next.js 16 · React 19 · TypeScript · Supabase · GSAP + ScrollTrigger · Lenis · Python (Pillow, NumPy) · self-hosted Inter Tight & Instrument Serif
 
 ## Contact form
 

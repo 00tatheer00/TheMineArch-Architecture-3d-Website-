@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
-import type { Project } from '@/lib/content';
+import type { Project } from '@/lib/types';
 import { ArrowUR } from './Icons';
 import { Roll, TLink } from './Motion';
 
@@ -33,7 +33,7 @@ export default function ProjectView({ project: p, next }: { project: Project; ne
 
       <figure className="pv__hero intro-mask">
         <div className="pv__par" data-parallax="0.08">
-          <Image src={p.image} alt={p.alt} fill priority sizes="100vw" />
+          <Image src={p.image} alt={p.alt} fill preload sizes="100vw" />
         </div>
       </figure>
 
@@ -41,14 +41,24 @@ export default function ProjectView({ project: p, next }: { project: Project; ne
         <p className="pv__lead lines" data-reveal>
           <span><span>{p.summary}</span></span>
         </p>
-        {/* CONFIRM: replace these detail crops with the project's own gallery photos */}
-        <div className="pv__grid">
-          {['30% 60%', '78% 40%'].map((pos, i) => (
-            <figure key={pos} className="pv__shot" data-reveal="mask" style={d(i * 0.12)}>
-              <Image src={p.image} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectPosition: pos }} />
-            </figure>
-          ))}
-        </div>
+        {p.gallery.length > 0 ? (
+          <div className="pv__gallery">
+            {p.gallery.map((g, i) => (
+              <figure key={g.url + i} className="pv__shot" data-reveal="mask" style={d((i % 2) * 0.12)}>
+                <Image src={g.url} alt={g.alt || `${p.title} — photo ${i + 1}`} fill sizes="(max-width: 900px) 100vw, 50vw" />
+              </figure>
+            ))}
+          </div>
+        ) : (
+          // No gallery yet: two detail crops of the cover photo.
+          <div className="pv__grid">
+            {['30% 60%', '78% 40%'].map((pos, i) => (
+              <figure key={pos} className="pv__shot" data-reveal="mask" style={d(i * 0.12)}>
+                <Image src={p.image} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectPosition: pos }} />
+              </figure>
+            ))}
+          </div>
+        )}
       </div>
 
       <TLink href={`/work/${next.slug}`} title={next.title} className="pv__next" data-cursor="Next">

@@ -27,19 +27,12 @@ export const nav = [
   { label: 'Contact', href: '/#contact' },
 ];
 
-/**
- * Hero: one courtyard by day, at blue hour and by night.
- * night.jpg is a photograph from Unsplash (photo-1671362962572, Unsplash License); day.jpg and dusk.jpg are
- * relit from it with scripts/make_day.py and scripts/make_dusk.py.
- */
-// CONFIRM: replace with the studio's own day/night renders when available (same file names).
-export const hero = {
-  title: 'The Courtyard',
-  place: 'Day & night study',
-  day: '/images/hero/day.jpg',
-  dusk: '/images/hero/dusk.jpg',
-  night: '/images/hero/night.jpg',
-};
+/** Hero carousel fallback (used only when Supabase is not connected; the same slides are seeded by supabase/schema.sql). */
+export const heroSlides = [
+  { title: 'The Courtyard', caption: 'Day & night study', day: '/images/hero/day.jpg', night: '/images/hero/night.jpg' as string | null },
+  { title: 'Garden House', caption: 'Sydney, Australia', day: '/images/project-2.jpg', night: null as string | null },
+  { title: 'Foundry Loft', caption: 'Melbourne, Australia', day: '/images/project-1.jpg', night: null as string | null },
+];
 
 export const statement =
   'TheMineArch is an architecture and interior studio led by Raza Jan. Since 2007 we have shaped homes, workplaces and gardens where light and proportion do the talking.';

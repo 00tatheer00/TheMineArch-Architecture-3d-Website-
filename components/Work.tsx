@@ -4,14 +4,14 @@ import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { featured } from '@/lib/content';
+import type { Project } from '@/lib/types';
 import { ArrowUR } from './Icons';
 import { TLink } from './Motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** Selected work: full-bleed project cards that stack as you scroll. */
-export default function Work() {
+export default function Work({ projects: featured }: { projects: Project[] }) {
   const stack = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function Work() {
       });
     });
     return () => mm.revert();
-  }, []);
+  }, [featured]);
 
   return (
     <section className="work" id="work">
