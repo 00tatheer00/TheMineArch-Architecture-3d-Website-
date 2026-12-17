@@ -82,7 +82,7 @@ export default function SettingsManager() {
       <header className="adm-head">
         <div>
           <h1>Studio details</h1>
-          <p className="adm-muted">Contact details, social links, the founder’s note and the studio line on the home page.</p>
+          <p className="adm-muted">Contact details, social links and the founder’s note.</p>
         </div>
         <button className="adm-btn adm-btn--primary" onClick={save} disabled={saving || !dirty}>{saving ? 'Saving…' : dirty ? 'Save changes' : 'Saved'}</button>
       </header>
@@ -139,13 +139,6 @@ export default function SettingsManager() {
           <textarea rows={3} maxLength={220} value={s.founderQuote} onChange={(e) => set({ founderQuote: e.target.value })} />
         </Field>
         <ImageField label="Founder / studio photo" required folder="site" max={2000} value={s.founderImage || null} onChange={(u) => set({ founderImage: u ?? defaultSettings.founderImage })} hint="Shown beside the quote. Portrait or landscape both work." />
-      </div>
-
-      <div className="adm-card">
-        <h2>Studio line</h2>
-        <Field label="Statement" hint={`${s.statement.length}/240 · the large sentence under the hero. One or two sentences.`}>
-          <textarea rows={3} maxLength={240} value={s.statement} onChange={(e) => set({ statement: e.target.value })} />
-        </Field>
       </div>
 
       <div className="adm-savebar" data-on={dirty || undefined}>

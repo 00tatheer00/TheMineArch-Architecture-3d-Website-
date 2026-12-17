@@ -13,7 +13,7 @@ export default function ProjectView({ project: p, next }: { project: Project; ne
   return (
     <article className="pv" id="top">
       <header className="wrap pv__head">
-        <TLink href="/#projects" className="pv__back"><Roll>← All projects</Roll></TLink>
+        <TLink href="/#work" className="pv__back"><Roll>← All projects</Roll></TLink>
         <h1 className="display pv__title">
           {p.title.split(' ').map((w, i) => (
             <span key={i}>

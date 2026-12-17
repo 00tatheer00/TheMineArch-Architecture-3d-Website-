@@ -22,10 +22,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Work', href: '/#work' },
-  { label: 'Projects', href: '/#projects' },
   { label: 'Services', href: '/#services' },
-  { label: 'Studio', href: '/#studio' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Studio', href: '/#founder' },
   { label: 'Contact', href: '/#contact' },
 ];
 

@@ -1,8 +1,6 @@
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
-import Intro from '@/components/Intro';
 import Work from '@/components/Work';
-import ProjectIndex from '@/components/ProjectIndex';
 import Services from '@/components/Services';
 import Founder from '@/components/Founder';
 import Contact from '@/components/Contact';
@@ -21,10 +19,8 @@ export default async function Home() {
       <Nav />
       <main>
         <Hero slides={slides} />
-        <Intro />
-        {cards.length > 0 && <Work projects={cards} />}
-        {projects.length > 0 && <ProjectIndex projects={projects} />}
         <Services />
+        {cards.length > 0 && <Work projects={cards} />}
         <Founder />
         <Contact />
       </main>
