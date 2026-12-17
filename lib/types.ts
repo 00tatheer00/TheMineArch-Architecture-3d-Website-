@@ -71,6 +71,8 @@ export type SiteSettings = {
   statement: string;
   /** Photo revealed on hover, per service card (keys match the card icons). */
   serviceImages: Record<ServiceKey, string>;
+  /** Title and one-line description per service card. */
+  serviceText: Record<ServiceKey, { title: string; text: string }>;
 };
 
 export type ServiceKey = 'arch' | 'interior' | 'viz';

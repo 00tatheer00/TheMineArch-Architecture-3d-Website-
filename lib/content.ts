@@ -141,4 +141,5 @@ export const defaultSettings: SiteSettings = {
   founderImage: '/images/about-bg.jpg',
   statement,
   serviceImages: { arch: '/images/hero/day.jpg', interior: '/images/hero-bg.jpg', viz: '/images/night/garden-house.jpg' },
+  serviceText: Object.fromEntries(services.map((s) => [s.icon, { title: s.title, text: s.text }])) as SiteSettings['serviceText'],
 };

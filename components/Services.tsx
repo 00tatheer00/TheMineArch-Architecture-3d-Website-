@@ -56,7 +56,7 @@ const ICONS: Record<(typeof services)[number]['icon'], React.ReactNode> = {
 };
 
 export default function Services() {
-  const { serviceImages } = useSite();
+  const { serviceImages, serviceText } = useSite();
   return (
     <section className="section services" id="services">
       <div className="wrap">
@@ -76,8 +76,8 @@ export default function Services() {
               <span className="tile__no">{s.no}</span>
               <svg className="tile__icon" viewBox="0 0 120 90" aria-hidden="true">{ICONS[s.icon]}</svg>
               <span className="tile__body">
-                <strong className="tile__title">{s.title}</strong>
-                <span className="tile__text">{s.text}</span>
+                <strong className="tile__title">{serviceText[s.icon].title}</strong>
+                <span className="tile__text">{serviceText[s.icon].text}</span>
               </span>
               <span className="tile__go"><ArrowUR /></span>
             </a>

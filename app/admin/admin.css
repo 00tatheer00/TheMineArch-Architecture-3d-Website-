@@ -157,6 +157,7 @@ body:has(.adm) { background: #f4f2ee; }
 .adm-settings .adm-drop { max-width: 420px; }
 .adm-services .adm-drop { aspect-ratio: 4 / 5; }
 .adm-services.adm-three { grid-template-columns: repeat(3, 1fr); }
+.adm-service { display: grid; gap: 12px; align-content: start; }
 .adm-savebar { position: fixed; left: 50%; bottom: 20px; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 20px; border-radius: 999px; background: var(--a-ink); color: #fff; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.5); transform: translate(-50%, 140%); transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.1, 1); font-size: 13.5px; }
 .adm-savebar[data-on] { transform: translate(-50%, 0); }
 .adm-savebar .adm-btn--primary { background: var(--a-accent); border-color: var(--a-accent); }

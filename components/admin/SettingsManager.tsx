@@ -38,6 +38,9 @@ export default function SettingsManager() {
       // every known network gets a row, in a fixed order
       merged.socials = SOCIALS.map((label) => ({ label, href: saved.socials?.find((x) => x.label === label)?.href ?? '' }));
       merged.serviceImages = { ...defaultSettings.serviceImages, ...(saved.serviceImages ?? {}) };
+      merged.serviceText = Object.fromEntries(
+        Object.entries(defaultSettings.serviceText).map(([k, d]) => [k, { ...d, ...(saved.serviceText?.[k as ServiceKey] ?? {}) }]),
+      ) as SiteSettings['serviceText'];
       setS(merged);
       setSavedImages(imagesOf(merged));
     });
@@ -70,7 +73,15 @@ export default function SettingsManager() {
       city: s.city.trim(), timezone: s.timezone.trim(), founder: s.founder.trim(), founderRole: s.founderRole.trim(),
       founderQuote: s.founderQuote.trim().replace(/^[“"]|[”"]$/g, ''), statement: s.statement.trim(),
       socials: s.socials.map((x) => ({ label: x.label, href: x.href.trim() })),
+      serviceText: Object.fromEntries(
+        Object.entries(s.serviceText).map(([k, v]) => [k, { title: v.title.trim(), text: v.text.trim() }]),
+      ) as SiteSettings['serviceText'],
     };
+    const empty = Object.values(data.serviceText).find((v) => !v.title || !v.text);
+    if (empty) {
+      setSaving(false);
+      return toast('Every service card needs a title and a line of text.', 'err');
+    }
     const { error } = await sb.from('settings').upsert({ id: 1, data });
     setSaving(false);
     if (error) return toast(error.message, 'err');
@@ -148,20 +159,32 @@ export default function SettingsManager() {
       </div>
 
       <div className="adm-card">
-        <h2>Service card photos</h2>
-        <p className="adm-muted adm-card__note">The photo that rises behind each service card on hover (and shows on phones).</p>
+        <h2>Service cards</h2>
+        <p className="adm-muted adm-card__note">Title, one line of text and the photo that rises behind each card on hover (and shows on phones).</p>
         <div className="adm-three adm-services">
-          {services.map((sv) => (
-            <ImageField
-              key={sv.icon}
-              label={sv.title}
-              required
-              folder="site"
-              max={1800}
-              value={s.serviceImages[sv.icon as ServiceKey]}
-              onChange={(u) => set({ serviceImages: { ...s.serviceImages, [sv.icon]: u ?? defaultSettings.serviceImages[sv.icon as ServiceKey] } })}
-            />
-          ))}
+          {services.map((sv) => {
+            const k = sv.icon as ServiceKey;
+            const t = s.serviceText[k];
+            const setText = (p: Partial<typeof t>) => set({ serviceText: { ...s.serviceText, [k]: { ...t, ...p } } });
+            return (
+              <div key={k} className="adm-service">
+                <ImageField
+                  label={`Card ${sv.no} photo`}
+                  required
+                  folder="site"
+                  max={1800}
+                  value={s.serviceImages[k]}
+                  onChange={(u) => set({ serviceImages: { ...s.serviceImages, [k]: u ?? defaultSettings.serviceImages[k] } })}
+                />
+                <Field label="Title">
+                  <input value={t.title} maxLength={28} onChange={(e) => setText({ title: e.target.value })} />
+                </Field>
+                <Field label="Text" hint={`${t.text.length}/90`}>
+                  <textarea rows={2} maxLength={90} value={t.text} onChange={(e) => setText({ text: e.target.value })} />
+                </Field>
+              </div>
+            );
+          })}
         </div>
       </div>
 

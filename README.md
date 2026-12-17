@@ -61,7 +61,7 @@ Saving in the admin panel updates the live site immediately.
 - **Projects**: title, page URL, discipline, location, year, a one-to-two-line summary, cover photo + alt text,
   gallery (multi-upload, drag to reorder), up to four facts, *Featured* (big stacking cards) and *Published*.
 - **Studio details**: email, phone, WhatsApp, address, city + time zone (footer clock), social links, founder name,
-  role, quote and photo, and the photo behind each service card. (Existing projects: run `supabase/settings.sql` once.)
+  role, quote and photo, and each service card (title, one line, photo). (Existing projects: run `supabase/settings.sql` once.)
 - Photos are resized in the browser before upload (long edge 2400 px, JPEG), so the site stays fast.
   Replaced or deleted photos are removed from storage.
 

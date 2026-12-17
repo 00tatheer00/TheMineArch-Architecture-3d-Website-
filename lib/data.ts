@@ -69,13 +69,20 @@ export async function getSettings(): Promise<SiteSettings> {
   const merged = { ...defaultSettings };
   for (const k of Object.keys(saved) as (keyof SiteSettings)[]) {
     const v = saved[k];
-    if (k === 'serviceImages') continue;
+    if (k === 'serviceImages' || k === 'serviceText') continue;
     if (k === 'socials' ? Array.isArray(v) : typeof v === 'string' && v.trim() !== '') (merged as Record<string, unknown>)[k] = v;
   }
   // service photos: each one falls back on its own
   merged.serviceImages = { ...defaultSettings.serviceImages };
   for (const [k, v] of Object.entries(saved.serviceImages ?? {})) {
     if (typeof v === 'string' && v && k in merged.serviceImages) merged.serviceImages[k as ServiceKey] = v;
+  }
+  // service texts: an empty title or description keeps the built-in one
+  merged.serviceText = structuredClone(defaultSettings.serviceText);
+  for (const [k, v] of Object.entries(saved.serviceText ?? {})) {
+    if (!(k in merged.serviceText) || !v) continue;
+    if (v.title?.trim()) merged.serviceText[k as ServiceKey].title = v.title.trim();
+    if (v.text?.trim()) merged.serviceText[k as ServiceKey].text = v.text.trim();
   }
   return merged;
 }
