@@ -59,9 +59,9 @@ export default function Hero() {
         <div className="photo__par">
           <div className="photo__tilt">
             <div className="photo__zoom">
-              <Image className="photo__img photo__img--day" src={hero.day} alt="" fill priority sizes="100vw" />
-              <Image className="photo__img photo__img--dusk" src={hero.dusk} alt="" fill loading="eager" sizes="100vw" />
-              <Image className="photo__img photo__img--night" src={hero.night} alt="" fill loading="eager" sizes="100vw" />
+              <Image className="photo__img photo__img--day" src={hero.day} alt="" fill priority quality={72} sizes="(max-aspect-ratio: 1/1) 170vh, 106vw" />
+              <Image className="photo__img photo__img--dusk" src={hero.dusk} alt="" fill loading="eager" fetchPriority="low" quality={72} sizes="(max-aspect-ratio: 1/1) 170vh, 106vw" />
+              <Image className="photo__img photo__img--night" src={hero.night} alt="" fill loading="eager" fetchPriority="low" quality={72} sizes="(max-aspect-ratio: 1/1) 170vh, 106vw" />
             </div>
           </div>
         </div>

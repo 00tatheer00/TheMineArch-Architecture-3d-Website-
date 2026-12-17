@@ -4,18 +4,19 @@
 ![Night](docs/preview-night.jpg)
 
 The website for TheMineArch, the architecture and interior studio founded by Raza Jan in 2007.
-The hero is a **2D animated villa** that draws itself as a line drawing, then fills with colour.
-One click shifts it from **day to night**: the sun sets along an arc, the moon and stars come out, the windows
-light up one by one, the pool glows, and the whole site's theme fades with it.
+The hero is a real photograph of a courtyard pool, by **day and by night**. One click shifts it: the light
+drops to blue hour first, then the lanterns come on, with a warm sunset wash and a light sweep in between,
+and the whole site's theme fades with it.
 
 <img src="docs/preview-mobile.jpg" width="420" alt="Mobile, day and night" />
 
 ## Features
 
-- **2D hero illustration** (SVG): self-drawing line intro, parallax layers (pointer + scroll), swaying trees and grass,
-  drifting clouds, birds by day, stars, a shooting star and fireflies by night
-- **Smooth Day / Night**: a GPU cross-fade between a day and a night copy of the scene, plus a sunset glow mid-way.
+- **Photo hero, day → blue hour → night**: three frames of the same photo cross-fade (GPU-composited),
+  plus a sunset glow, a light sweep, a slow Ken Burns zoom and pointer/scroll parallax.
   The choice is remembered; the default follows the visitor's local time
+- The night photo is from Unsplash (Unsplash License); `scripts/make_day.py` relights it as daylight and
+  `scripts/make_dusk.py` makes the blue-hour frame. Replace `public/images/hero/*.jpg` with the studio's own renders anytime
 - **Selected work**: full-bleed project cards that stack as you scroll
 - **Project index**: filterable list, the photo follows the cursor and tilts with its speed
 - **Project pages** (`/work/[slug]`): big title, two lines of facts, photos, and a "next project" link
@@ -40,19 +41,18 @@ All copy is in **`lib/content.ts`**: `projects` drives the cards, the index and 
 (`featured: true` puts a project in the stacking cards). Entries marked `CONFIRM` are placeholders to replace
 before launch: contact details, project names, years, facts and photos, and the founder quote.
 
-- `components/HeroScene.tsx`: the hero illustration (sky, house, garden)
 - `components/Motion.tsx`: cursor, page curtain, preloader, rolling text
 
 ## Performance
 
-- No 3D and no animation libraries beyond GSAP; the hero is inline SVG, so it paints with the HTML.
-- The day/night switch is an opacity cross-fade (composited), not a repaint; the hidden copy pauses its animations.
+- No 3D. The hero images are served responsive by `next/image` (AVIF/WebP); day is preloaded.
+- The day/night switch is an opacity cross-fade (composited), not a repaint.
 - Animations use transforms and opacity. Reveals use one IntersectionObserver, and parallax is set up in idle time.
 - `prefers-reduced-motion` is respected (the day/night fade still plays, as a colour change).
 
 ## Stack
 
-Next.js 16 · React 19 · TypeScript · GSAP + ScrollTrigger · Lenis · self-hosted Inter Tight & Instrument Serif
+Next.js 16 · React 19 · TypeScript · GSAP + ScrollTrigger · Lenis · Python (Pillow, NumPy) · self-hosted Inter Tight & Instrument Serif
 
 ## Contact form
 

@@ -27,11 +27,15 @@ export const nav = [
   { label: 'Contact', href: '/#contact' },
 ];
 
-/** Hero render: the same house by day and by night (dusk = the night render with its lights still off). */
+/**
+ * Hero: one courtyard by day, at blue hour and by night.
+ * night.jpg is a photograph from Unsplash (photo-1671362962572, Unsplash License); day.jpg and dusk.jpg are
+ * relit from it with scripts/make_day.py and scripts/make_dusk.py.
+ */
 // CONFIRM: replace with the studio's own day/night renders when available (same file names).
 export const hero = {
-  title: 'Residence 07',
-  place: 'Concept render',
+  title: 'The Courtyard',
+  place: 'Day & night study',
   day: '/images/hero/day.jpg',
   dusk: '/images/hero/dusk.jpg',
   night: '/images/hero/night.jpg',
