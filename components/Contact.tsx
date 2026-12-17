@@ -5,7 +5,7 @@ import { Roll } from './Motion';
 import { useSite } from './SiteSettings';
 import { Arrow } from './Icons';
 
-const TYPES = ['Architecture', 'Interior', 'Landscape', 'Building'];
+const TYPES = ['Architecture', 'Interior', 'Visualization'];
 
 export default function Contact() {
   const site = useSite();

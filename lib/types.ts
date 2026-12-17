@@ -53,7 +53,7 @@ export type SlideRow = {
   published: boolean;
 };
 
-export const DISCIPLINES = ['Architecture', 'Interior', 'Landscape', 'Workplace', 'Building'] as const;
+export const DISCIPLINES = ['Architecture', 'Interior', 'Visualization', 'Workplace'] as const;
 
 /** Studio details edited in the admin panel (one row in public.settings). */
 export type SiteSettings = {

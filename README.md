@@ -21,7 +21,7 @@ and the whole site's theme fades with it.
 - **Project pages** (`/work/[slug]`): big title, two lines of facts, photos, and a "next project" link
 - **Page curtain** between pages, a short **preloader** on the first visit, a **custom cursor** ("View" / "Open" / "Next"),
   **magnetic buttons** and **rolling text** on links
-- **Services**: four tiles with line-drawn icons that redraw and move on hover
+- **Services** (Architecture, Interiors, Visualization): line-drawn icons; on hover the service photo rises behind the text
 - Founder's note, **contact form** with a validated API route, and a live studio clock in the footer
 
 ## Run

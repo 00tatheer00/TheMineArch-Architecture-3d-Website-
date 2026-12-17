@@ -117,10 +117,9 @@ export const projects: Project[] = [
 export const featured = projects.filter((p) => p.featured);
 
 export const services = [
-  { no: '01', title: 'Architecture', text: 'New homes and buildings, from first sketch to built detail.', icon: 'arch' },
-  { no: '02', title: 'Interiors', text: 'Rooms of light, material and bespoke joinery.', icon: 'interior' },
-  { no: '03', title: 'Landscape', text: 'Gardens, courtyards and pools that extend the house.', icon: 'landscape' },
-  { no: '04', title: 'Building', text: 'Structure and site, delivered with trusted builders.', icon: 'build' },
+  { no: '01', title: 'Architecture', text: 'New homes and buildings, from first sketch to built detail.', icon: 'arch', image: '/images/hero/day.jpg' },
+  { no: '02', title: 'Interiors', text: 'Rooms of light, material and bespoke joinery.', icon: 'interior', image: '/images/hero-bg.jpg' },
+  { no: '03', title: 'Visualization', text: 'Photoreal 3D renders and walkthroughs, by day and by night.', icon: 'viz', image: '/images/night/garden-house.jpg' },
 ] as const;
 
 // CONFIRM: founder words drafted for layout
