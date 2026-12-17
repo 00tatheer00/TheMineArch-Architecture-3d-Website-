@@ -39,4 +39,4 @@ export function subscribe(fn: Listener) {
 }
 
 // Runs in <head> before first paint: remembered choice, else night after 7pm / before 6am.
-export const themeInitScript = `try{var m=localStorage.getItem('ma-mode');if(m!=='day'&&m!=='night'){var h=new Date().getHours();m=(h>=19||h<6)?'night':'day'}document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme='day'}`;
+export const themeInitScript = `try{if(sessionStorage.getItem('ma-seen'))document.documentElement.classList.add('seen')}catch(e){}try{var m=localStorage.getItem('ma-mode');if(m!=='day'&&m!=='night'){var h=new Date().getHours();m=(h>=19||h<6)?'night':'day'}document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme='day'}`;

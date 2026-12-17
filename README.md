@@ -1,24 +1,28 @@
 # TheMineArch: Architecture & Interiors by Raza Jan
 
-![Day render](docs/preview-day.jpg)
-![Night render](docs/preview-night.jpg)
+![Day](docs/preview-day.jpg)
+![Night](docs/preview-night.jpg)
 
 The website for TheMineArch, the architecture and interior studio founded by Raza Jan in 2007.
-The hero is a real-time 3D concept model, **Residence 07**, with a **Day render / Night render** switch.
-One click sets the sun, turns on the interior and garden lights, makes the pool glow, and fades the whole site's theme with it.
+The hero is a **2D animated villa** that draws itself as a line drawing, then fills with colour.
+One click shifts it from **day to night**: the sun sets along an arc, the moon and stars come out, the windows
+light up one by one, the pool glows, and the whole site's theme fades with it.
 
 <img src="docs/preview-mobile.jpg" width="420" alt="Mobile, day and night" />
 
 ## Features
 
-- **Real-time 3D villa** (three.js): a cantilevered house on a presentation plinth with soft shadows, glass reflections, an animated pool, garden lamps and bloom at night
-- **Day / Night render**: animated sunset with GSAP; the site theme follows using CSS `@property` colour transitions. The choice is remembered, and the default follows the visitor's local time
-- **Intro**: the camera starts on a top-down plan view and tilts into perspective while the building assembles
-- **Hotspots** on the model (cantilever, brise-soleil, glass pavilion, pool), plus drag-to-orbit on desktop
-- **Scroll-lit studio statement**, editorial **selected work**, and a filterable **project index** with a cursor-following preview
-- **Sketch → render slider**: the concept sketch is generated from the photo with Python
-- **Disciplines** accordion, a **material library** whose textures are generated with Python (tiles tilt and catch the light), the founder's note, process steps, animated facts
-- **Contact form** with a validated API route, and a live studio clock in the footer
+- **2D hero illustration** (SVG): self-drawing line intro, parallax layers (pointer + scroll), swaying trees and grass,
+  drifting clouds, birds by day, stars, a shooting star and fireflies by night
+- **Smooth Day / Night**: a GPU cross-fade between a day and a night copy of the scene, plus a sunset glow mid-way.
+  The choice is remembered; the default follows the visitor's local time
+- **Selected work**: full-bleed project cards that stack as you scroll
+- **Project index**: filterable list, the photo follows the cursor and tilts with its speed
+- **Project pages** (`/work/[slug]`): big title, two lines of facts, photos, and a "next project" link
+- **Page curtain** between pages, a short **preloader** on the first visit, a **custom cursor** ("View" / "Open" / "Next"),
+  **magnetic buttons** and **rolling text** on links
+- **Services**: four tiles with line-drawn icons that redraw and move on hover
+- Founder's note, **contact form** with a validated API route, and a live studio clock in the footer
 
 ## Run
 
@@ -26,37 +30,29 @@ One click sets the sun, turns on the interior and garden lights, makes the pool 
 npm install
 npm run dev                  # http://localhost:3000
 npm run build && npm start   # production
-npm run assets               # regenerate Python assets (needs Pillow + NumPy)
 ```
 
 Deploy by importing the repo in Vercel. No settings needed.
 
 ## Editing content
 
-All copy is in **`lib/content.ts`**. Entries marked `CONFIRM` are placeholders to replace before launch: contact details,
-project names and years, stats, and the founder quote.
+All copy is in **`lib/content.ts`**: `projects` drives the cards, the index and the project pages
+(`featured: true` puts a project in the stacking cards). Entries marked `CONFIRM` are placeholders to replace
+before launch: contact details, project names, years, facts and photos, and the founder quote.
 
-- `scripts/make_assets.py`: Python generator for `public/images/sketch-living.jpg` and `public/images/materials/*.jpg`
-- `public/images/render-*.jpg`: frames rendered from the live 3D scene, used as instant posters and as the fallback
-- `components/villa/VillaScene.ts`: the 3D model, lighting and day/night logic
+- `components/HeroScene.tsx`: the hero illustration (sky, house, garden)
+- `components/Motion.tsx`: cursor, page curtain, preloader, rolling text
 
 ## Performance
 
-- three.js only downloads **after the page has loaded**. Until then, pre-rendered day/night posters show instantly.
-- Static geometry is merged per material, so the scene needs only a handful of draw calls. One shadow light, whose shadow map re-renders only while something moves.
-- Bloom runs at half resolution and **only for the night render** on desktop.
-- The render loop **stops when the hero is off-screen**, and quality drops automatically if the first frames are slow.
-- Phones and PCs without hardware WebGL, with data-saver on, or with weak CPUs keep the poster images instead of the 3D scene
-  (`?3d=1` / `?3d=0` forces either mode).
-- Animations use transforms only. Reveals use one IntersectionObserver, and parallax is set up in idle time.
-- `prefers-reduced-motion` is respected.
-
-Lighthouse (production build): **Desktop 100 / 100 / 100 / 100**, **Mobile 91–95 / 100 / 100 / 100**
-(Performance / Accessibility / Best Practices / SEO).
+- No 3D and no animation libraries beyond GSAP; the hero is inline SVG, so it paints with the HTML.
+- The day/night switch is an opacity cross-fade (composited), not a repaint; the hidden copy pauses its animations.
+- Animations use transforms and opacity. Reveals use one IntersectionObserver, and parallax is set up in idle time.
+- `prefers-reduced-motion` is respected (the day/night fade still plays, as a colour change).
 
 ## Stack
 
-Next.js 16 · React 19 · TypeScript · three.js · GSAP + ScrollTrigger · Lenis · Python (Pillow, NumPy) · self-hosted Inter Tight & Instrument Serif
+Next.js 16 · React 19 · TypeScript · GSAP + ScrollTrigger · Lenis · self-hosted Inter Tight & Instrument Serif
 
 ## Contact form
 

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from '@/lib/motion';
 import { nav, site } from '@/lib/content';
+import { TLink } from './Motion';
 
 export default function Footer() {
   const [time, setTime] = useState('');
@@ -26,7 +27,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="footer__h">Navigate</p>
-            <ul>{nav.map((n) => <li key={n.href}><a className="link-u" href={n.href}>{n.label}</a></li>)}</ul>
+            <ul>{nav.map((n) => <li key={n.href}><TLink className="link-u" href={n.href}>{n.label}</TLink></li>)}</ul>
           </div>
           <div>
             <p className="footer__h">Follow</p>

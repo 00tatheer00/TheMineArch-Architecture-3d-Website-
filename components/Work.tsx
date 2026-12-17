@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { featured } from '@/lib/content';
 import { ArrowUR } from './Icons';
-import ProjectIndex from './ProjectIndex';
+import { TLink } from './Motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +51,7 @@ export default function Work() {
       <div ref={stack} className="stack">
         {featured.map((p, i) => (
           <article key={p.slug} className="scard" style={{ '--i': i } as React.CSSProperties}>
-            <a href="#contact" className="scard__inner" aria-label={`View project — ${p.title}`}>
+            <TLink href={`/work/${p.slug}`} title={p.title} className="scard__inner" aria-label={`View project — ${p.title}`} data-cursor="View">
               <div className="scard__img">
                 <Image src={p.image} alt={p.alt} fill sizes="100vw" />
               </div>
@@ -74,13 +74,9 @@ export default function Work() {
                   <span className="scard__cta">View project <ArrowUR /></span>
                 </div>
               </div>
-            </a>
+            </TLink>
           </article>
         ))}
-      </div>
-
-      <div className="wrap">
-        <ProjectIndex />
       </div>
     </section>
   );

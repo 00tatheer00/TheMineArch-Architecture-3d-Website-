@@ -1,29 +1,31 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { index } from '@/lib/content';
+import { projects } from '@/lib/content';
 import { ArrowUR } from './Icons';
+import { TLink } from './Motion';
 
-const FILTERS = ['All', 'Architecture', 'Interior', 'Landscape', 'Workplace', 'Building'];
+const FILTERS = ['All', ...new Set(projects.map((p) => p.discipline))];
 
+/** Every project as a list; on hover the photo follows the cursor (and tilts with its speed). */
 export default function ProjectIndex() {
   const [filter, setFilter] = useState('All');
   const [hover, setHover] = useState<string | null>(null);
   const preview = useRef<HTMLDivElement>(null);
-  const images = useMemo(() => [...new Set(index.map((p) => p.image))], []);
   const counts = useMemo(
-    () => Object.fromEntries(FILTERS.map((f) => [f, f === 'All' ? index.length : index.filter((p) => p.discipline === f).length])),
+    () => Object.fromEntries(FILTERS.map((f) => [f, f === 'All' ? projects.length : projects.filter((p) => p.discipline === f).length])),
     [],
   );
 
-  // Floating preview that eases after the cursor (transform only).
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => {
-      cx += (x - cx) * 0.16;
-      cy += (y - cy) * 0.16;
-      if (preview.current) preview.current.style.transform = `translate3d(${cx + 24}px, ${cy - 110}px, 0)`;
+      const vx = x - cx;
+      cx += vx * 0.14;
+      cy += (y - cy) * 0.14;
+      const tilt = Math.max(-12, Math.min(12, vx * 0.06));
+      if (preview.current) preview.current.style.transform = `translate3d(${cx - 170}px, ${cy - 120}px, 0) rotate(${tilt}deg)`;
       raf = requestAnimationFrame(loop);
     };
     const move = (e: PointerEvent) => {
@@ -39,46 +41,53 @@ export default function ProjectIndex() {
   }, []);
 
   return (
-    <div className="index" id="index">
-      <div className="index__top">
-        <div>
-          <span className="label" data-reveal><i /> Project index</span>
+    <section className="index section" id="projects">
+      <div className="wrap">
+        <div className="index__top">
+          <div>
+            <span className="label" data-reveal><i /> All projects</span>
+            <h2 className="h2 lines index__title" data-reveal>
+              <span><span>The <em>index.</em></span></span>
+            </h2>
+          </div>
+          <div className="chips" role="group" aria-label="Filter projects">
+            {FILTERS.map((f) => (
+              <button key={f} className={`chip${filter === f ? ' is-on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
+                {f}<sup>{counts[f]}</sup>
+              </button>
+            ))}
+          </div>
         </div>
-        <div className="chips" role="group" aria-label="Filter projects">
-          {FILTERS.map((f) => (
-            <button key={f} className={`chip${filter === f ? ' is-on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
-              {f}<sup>{counts[f]}</sup>
-            </button>
-          ))}
+        <div className="table" onPointerLeave={() => setHover(null)}>
+          {projects.map((p, i) => {
+            const shown = filter === 'All' || p.discipline === filter;
+            return (
+              <TLink
+                key={`${filter}-${p.slug}`}
+                href={`/work/${p.slug}`}
+                title={p.title}
+                className={`row${shown ? ' is-new' : ' is-out'}`}
+                style={{ '--i': i } as React.CSSProperties}
+                onPointerEnter={() => setHover(p.slug)}
+                data-cursor="Open"
+              >
+                <span className="row__muted">{String(i + 1).padStart(2, '0')}</span>
+                <span className="row__title"><span className="row__fill" data-t={p.title}>{p.title}</span></span>
+                <span className="row__muted row__place">{p.place}</span>
+                <span className="row__muted row__disc">{p.discipline}</span>
+                <span className="row__muted">{p.year}</span>
+                <ArrowUR />
+              </TLink>
+            );
+          })}
         </div>
-      </div>
-      <div className="table" onPointerLeave={() => setHover(null)}>
-        {index.map((p, i) => {
-          const shown = filter === 'All' || p.discipline === filter;
-          return (
-            <a
-              key={`${filter}-${p.no}`}
-              href="#contact"
-              className={`row${shown ? ' is-new' : ' is-out'}`}
-              style={{ '--i': i } as React.CSSProperties}
-              onPointerEnter={() => setHover(p.image)}
-            >
-              <span className="row__muted">{p.no}</span>
-              <span className="row__title">{p.title}</span>
-              <span className="row__muted row__place">{p.place}</span>
-              <span className="row__muted row__disc">{p.discipline}</span>
-              <span className="row__muted">{p.year}</span>
-              <ArrowUR />
-            </a>
-          );
-        })}
       </div>
       <div ref={preview} className={`preview${hover ? ' is-on' : ''}`} aria-hidden="true">
-        {images.map((src) => (
+        {projects.map((p) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={`/_next/image?url=${encodeURIComponent(src)}&w=640&q=75`} alt="" loading="lazy" className={hover === src ? 'is-on' : ''} />
+          <img key={p.slug} src={`/_next/image?url=${encodeURIComponent(p.image)}&w=640&q=75`} alt="" loading="lazy" className={hover === p.slug ? 'is-on' : ''} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { useScrollVar } from '@/lib/motion';
-import { Elevation } from './Drawings';
+import { useState } from 'react';
+import { Roll } from './Motion';
 import { site } from '@/lib/content';
 import { Arrow } from './Icons';
 
@@ -10,9 +9,6 @@ const TYPES = ['Architecture', 'Interior', 'Landscape', 'Building'];
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-  const sheet = useRef<HTMLDivElement>(null);
-  const section = useRef<HTMLElement>(null);
-  useScrollVar(sheet, { start: 'top 85%', end: 'center 45%', trigger: section });
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,10 +30,7 @@ export default function Contact() {
   }
 
   return (
-    <section ref={section} className="section contact" id="contact">
-      <div ref={sheet} className="contact__sheet" aria-hidden="true">
-        <Elevation />
-      </div>
+    <section className="section contact" id="contact">
       <div className="wrap contact__grid">
         <div>
           <span className="label" data-reveal><i /> Contact</span>
@@ -45,8 +38,10 @@ export default function Contact() {
             <span><span>Let&apos;s design</span></span>
             <span><span style={{ '--i': 1 } as React.CSSProperties}>what&apos;s <em>next.</em></span></span>
           </h2>
+          <a href={`mailto:${site.email}`} className="contact__mail" data-reveal data-magnetic>
+            <span>{site.email}</span>
+          </a>
           <dl className="contact__list" data-reveal>
-            <div><dt>Email</dt><dd><a className="link-u" href={`mailto:${site.email}`}>{site.email}</a></dd></div>
             <div><dt>Phone</dt><dd><a className="link-u" href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a></dd></div>
             <div><dt>Studio</dt><dd>{site.address}</dd></div>
           </dl>
@@ -81,8 +76,8 @@ export default function Contact() {
               {status === 'sent' && 'Thank you — we’ll reply within two working days.'}
               {status === 'error' && `Something went wrong — please email ${site.email}.`}
             </p>
-            <button type="submit" className="btn btn--solid" disabled={status === 'sending'}>
-              <span>{status === 'sending' ? 'Sending…' : 'Send enquiry'}</span>
+            <button type="submit" className="btn btn--solid" data-magnetic disabled={status === 'sending'}>
+              <Roll>{status === 'sending' ? 'Sending…' : 'Send enquiry'}</Roll>
               <Arrow />
             </button>
           </div>

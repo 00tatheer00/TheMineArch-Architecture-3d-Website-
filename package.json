@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "assets": "python3 scripts/make_assets.py"
+    "start": "next start"
   },
   "dependencies": {
     "@fontsource-variable/inter-tight": "^5.3.1",
@@ -15,14 +14,12 @@
     "lenis": "^1.3.30",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "three": "^0.187.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.187.0",
     "sharp": "^0.35.6",
     "typescript": "^5"
   }

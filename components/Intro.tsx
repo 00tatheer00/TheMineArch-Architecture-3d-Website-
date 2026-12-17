@@ -3,19 +3,16 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { statement, site, disciplines } from '@/lib/content';
-import { prefersReduced, useScrollVar } from '@/lib/motion';
-import { Elevation } from './Drawings';
+import { statement, services } from '@/lib/content';
+import { prefersReduced } from '@/lib/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Studio manifesto: words light up on scroll over a self-drawing elevation, then a marquee. */
-export default function Statement() {
+/** One line about the studio (words light up as you scroll), then a velocity-aware marquee. */
+export default function Intro() {
   const text = useRef<HTMLParagraphElement>(null);
-  const sheet = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  useScrollVar(sheet, { start: 'top 90%', end: 'bottom 30%', trigger: section });
 
   useEffect(() => {
     if (prefersReduced()) {
@@ -27,10 +24,9 @@ export default function Statement() {
         opacity: 1,
         ease: 'none',
         stagger: 0.1,
-        scrollTrigger: { trigger: text.current, start: 'top 80%', end: 'bottom 50%', scrub: 0.6 },
+        scrollTrigger: { trigger: text.current, start: 'top 80%', end: 'bottom 55%', scrub: 0.6 },
       });
-      // Marquee: constant drift, nudged by scroll velocity (direction-aware).
-      const tween = gsap.to(track.current, { xPercent: -50, ease: 'none', duration: 38, repeat: -1 });
+      const tween = gsap.to(track.current, { xPercent: -50, ease: 'none', duration: 36, repeat: -1 });
       ScrollTrigger.create({
         trigger: track.current,
         start: 'top bottom',
@@ -45,30 +41,20 @@ export default function Statement() {
     return () => ctx.revert();
   }, []);
 
-  const words = disciplines.map((d) => d.title);
+  const words = services.map((s) => s.title);
 
   return (
     <section ref={section} className="manifesto" id="studio">
-      <div ref={sheet} className="manifesto__sheet" aria-hidden="true">
-        <Elevation />
-      </div>
       <div className="wrap manifesto__grid">
         <span className="label" data-reveal><i /> The studio</span>
-        <div>
-          <p ref={text} className="manifesto__text">
-            <span className="sr-only">{statement}</span>
-            {statement.split(' ').map((w, i) => (
-              <span key={i} aria-hidden="true">
-                <span className="w">{w}</span>{' '}
-              </span>
-            ))}
-          </p>
-          <dl className="manifesto__meta" data-reveal>
-            <div><dt className="label">Founder</dt><dd>{site.founder}</dd></div>
-            <div><dt className="label">Established</dt><dd>{site.founded}, {site.city}</dd></div>
-            <div><dt className="label">Practice</dt><dd>{words.join(' · ')}</dd></div>
-          </dl>
-        </div>
+        <p ref={text} className="manifesto__text">
+          <span className="sr-only">{statement}</span>
+          {statement.split(' ').map((w, i) => (
+            <span key={i} aria-hidden="true">
+              <span className="w">{w}</span>{' '}
+            </span>
+          ))}
+        </p>
       </div>
       <div className="marquee" aria-hidden="true">
         <div ref={track} className="marquee__track">

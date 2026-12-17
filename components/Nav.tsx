@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Logo from './Logo';
 import DayNight from './DayNight';
 import { Arrow } from './Icons';
+import { Roll, TLink } from './Motion';
 import { nav, site } from '@/lib/content';
 
 export default function Nav() {
@@ -49,15 +50,15 @@ export default function Nav() {
     <>
       <header className={`nav${scrolled ? ' is-scrolled' : ''}${hidden && !open ? ' is-hidden' : ''}`}>
         <div className="wrap nav__inner intro-in">
-          <a href="#top" aria-label="TheMineArch — home"><Logo /></a>
+          <TLink href="/#top" aria-label="TheMineArch — home"><Logo /></TLink>
           <nav className="nav__links" aria-label="Primary">
             {nav.map((n) => (
-              <a key={n.href} href={n.href}>{n.label}</a>
+              <TLink key={n.href} href={n.href}><Roll>{n.label}</Roll></TLink>
             ))}
           </nav>
           <div className="nav__right">
             <DayNight />
-            <a href="#contact" className="btn btn--solid"><span>Start a project</span><Arrow /></a>
+            <TLink href="/#contact" className="btn btn--solid" data-magnetic><Roll>Start a project</Roll><Arrow /></TLink>
             <button
               className={`burger${open ? ' is-open' : ''}`}
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -74,10 +75,10 @@ export default function Nav() {
         <div className="wrap">
           <nav aria-label="Mobile">
             {nav.map((n, i) => (
-              <a key={n.href} href={n.href} style={{ '--i': i } as React.CSSProperties}>
+              <TLink key={n.href} href={n.href} style={{ '--i': i } as React.CSSProperties}>
                 {n.label}
                 <small>0{i + 1}</small>
-              </a>
+              </TLink>
             ))}
           </nav>
           <div className="menu__foot">
