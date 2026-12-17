@@ -19,21 +19,22 @@ export default function ProjectIndex() {
 
   useEffect(() => {
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    // The floating photo eases after the cursor; the loop runs only until it has caught up.
     let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
     const loop = () => {
-      const vx = x - cx;
+      const vx = x - cx, vy = y - cy;
       cx += vx * 0.14;
-      cy += (y - cy) * 0.14;
+      cy += vy * 0.14;
       const tilt = Math.max(-12, Math.min(12, vx * 0.06));
       if (preview.current) preview.current.style.transform = `translate3d(${cx - 170}px, ${cy - 120}px, 0) rotate(${tilt}deg)`;
-      raf = requestAnimationFrame(loop);
+      raf = Math.abs(vx) + Math.abs(vy) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
     const move = (e: PointerEvent) => {
       x = e.clientX;
       y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     window.addEventListener('pointermove', move, { passive: true });
-    raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', move);

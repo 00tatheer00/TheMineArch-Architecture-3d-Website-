@@ -30,7 +30,7 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       const st = { trigger: el, start: 'top top', end: 'bottom top', scrub: true };
-      gsap.to('.photo__par', { yPercent: 12, ease: 'none', scrollTrigger: st });
+      gsap.to('.photo__par', { yPercent: 12, scale: 1.08, ease: 'none', scrollTrigger: st });
       gsap.to('.hero__ui', { yPercent: -10, opacity: 0, ease: 'none', scrollTrigger: { ...st, end: '75% top' } });
     }, el);
 

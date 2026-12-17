@@ -33,8 +33,13 @@ export default function Intro() {
         end: 'bottom top',
         onUpdate: (self) => {
           const v = gsap.utils.clamp(-6, 6, self.getVelocity() / 260);
-          gsap.to(tween, { timeScale: v === 0 ? 1 : v, duration: 0.25, overwrite: true });
-          gsap.to(tween, { timeScale: 1, duration: 1.2, delay: 0.25 });
+          // One tween at a time: speed up with the scroll, then ease back to normal.
+          gsap.to(tween, {
+            timeScale: v === 0 ? 1 : v,
+            duration: 0.25,
+            overwrite: true,
+            onComplete: () => void gsap.to(tween, { timeScale: 1, duration: 1.2, overwrite: true }),
+          });
         },
       });
     }, section);
