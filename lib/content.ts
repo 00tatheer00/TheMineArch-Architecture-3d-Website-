@@ -27,6 +27,16 @@ export const nav = [
   { label: 'Contact', href: '/#contact' },
 ];
 
+/** Hero render: the same house by day and by night (dusk = the night render with its lights still off). */
+// CONFIRM: replace with the studio's own day/night renders when available (same file names).
+export const hero = {
+  title: 'Residence 07',
+  place: 'Concept render',
+  day: '/images/hero/day.jpg',
+  dusk: '/images/hero/dusk.jpg',
+  night: '/images/hero/night.jpg',
+};
+
 export const statement =
   'TheMineArch is an architecture and interior studio led by Raza Jan. Since 2007 we have shaped homes, workplaces and gardens where light and proportion do the talking.';
 
