@@ -18,6 +18,7 @@ function validTz(tz: string) {
 
 export default function Footer() {
   const site = useSite();
+  const socials = site.socials.filter((s) => s.href && s.href !== '#');
   const [time, setTime] = useState('');
   const word = useRef<HTMLDivElement>(null);
   useInView(word, undefined, '0px');
@@ -41,10 +42,12 @@ export default function Footer() {
             <p className="footer__h">Navigate</p>
             <ul>{nav.map((n) => <li key={n.href}><TLink className="link-u" href={n.href}>{n.label}</TLink></li>)}</ul>
           </div>
-          <div>
-            <p className="footer__h">Follow</p>
-            <ul>{site.socials.filter((s) => s.href && s.href !== '#').map((s) => <li key={s.label}><a className="link-u" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
-          </div>
+          {socials.length > 0 && (
+            <div>
+              <p className="footer__h">Follow</p>
+              <ul>{socials.map((s) => <li key={s.label}><a className="link-u" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
+            </div>
+          )}
           <div>
             <p className="footer__h">Enquiries</p>
             <ul>
