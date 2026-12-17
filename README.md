@@ -51,8 +51,9 @@ Saving in the admin panel updates the live site immediately.
    insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
    ```
 5. **Authentication → Sign In / Providers** → turn off *Allow new users to sign up*.
-6. **Vercel → Settings → Environment Variables**: add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   (Supabase → Project Settings → API), then **Redeploy**. Locally, put them in `.env.local` (see `.env.example`).
+6. The project URL and anon key are in `.env.production` (committed; both are public by design). To use another
+   Supabase project, change them there or override them in Vercel → Settings → Environment Variables.
+   Never commit the database password or the `service_role` key.
 
 **What the admin can do**
 
