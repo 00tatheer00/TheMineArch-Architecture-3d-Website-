@@ -61,7 +61,8 @@ Saving in the admin panel updates the live site immediately.
   title, caption, show/hide, drag to reorder. The home page carousel shows them in that order.
 - **Projects**: title, page URL, category (which service page it is listed on), location, year, a one-to-two-line summary, cover photo + alt text,
   gallery (multi-upload, drag to reorder), up to four facts, *Featured* (big stacking cards) and *Published*.
-- **Studio details**: email, phone, WhatsApp, address, city + time zone (footer clock), social links, founder name,
+- **Studio details**: home page text (hero headline, line and button, section headings; *stars* = italic), founding year,
+  social links incl. Fiverr and Upwork (icons on the hero rail, menu and footer), email, phone, WhatsApp, address, city + time zone (footer clock), social links, founder name,
   role, quote and photo, and each service card (title, one line, photo). (Existing projects: run `supabase/settings.sql` once.)
 - Photos are resized in the browser before upload (long edge 2400 px, JPEG), so the site stays fast.
   Replaced or deleted photos are removed from storage.

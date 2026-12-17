@@ -7,6 +7,7 @@ import { Arrow } from './Icons';
 import { Roll, TLink } from './Motion';
 import { nav } from '@/lib/content';
 import { useSite } from './SiteSettings';
+import { SocialLinks } from './Social';
 
 export default function Nav() {
   const site = useSite();
@@ -109,6 +110,7 @@ export default function Nav() {
             <a href={`mailto:${site.email}`}>{site.email}</a>
             <span>{site.phone}</span>
           </div>
+          <SocialLinks socials={site.socials} className="socials socials--menu" />
         </div>
       </div>
     </>

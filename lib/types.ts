@@ -70,6 +70,14 @@ export type SiteSettings = {
   founderQuote: string;
   founderImage: string;
   statement: string;
+  /** Home page text. New lines break the line; *stars* mark the serif-italic words. */
+  founded: string;
+  heroTitle: string;
+  heroText: string;
+  heroButton: string;
+  servicesTitle: string;
+  workTitle: string;
+  contactTitle: string;
   /** Photo revealed on hover, per service card (keys match the card icons). */
   serviceImages: Record<ServiceKey, string>;
   /** Title and one-line description per service card. */
@@ -78,4 +86,4 @@ export type SiteSettings = {
 
 export type ServiceKey = 'arch' | 'interior' | 'viz';
 
-export const SOCIALS = ['Instagram', 'LinkedIn', 'Behance', 'Facebook', 'YouTube', 'Pinterest'] as const;
+export const SOCIALS = ['Instagram', 'LinkedIn', 'Behance', 'Fiverr', 'Upwork', 'Facebook', 'YouTube', 'Pinterest'] as const;

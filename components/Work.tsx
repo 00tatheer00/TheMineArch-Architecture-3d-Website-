@@ -8,12 +8,13 @@ import type { Project } from '@/lib/types';
 import { ArrowUR } from './Icons';
 import { TLink } from './Motion';
 import { useSite } from './SiteSettings';
+import { SectionTitle } from './RichText';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** Selected work: full-bleed project cards that stack as you scroll. */
 export default function Work({ projects: featured }: { projects: Project[] }) {
-  const { serviceText } = useSite();
+  const { serviceText, workTitle } = useSite();
   const stack = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -43,10 +44,7 @@ export default function Work({ projects: featured }: { projects: Project[] }) {
       <div className="wrap">
         <div className="head">
           <span className="label" data-reveal><i /> Selected work</span>
-          <h2 className="h2 lines" data-reveal>
-            <span><span>Recent projects,</span></span>
-            <span><span style={{ '--i': 1 } as React.CSSProperties}>quietly <em>remarkable.</em></span></span>
-          </h2>
+          <SectionTitle text={workTitle} />
         </div>
       </div>
 

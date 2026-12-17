@@ -64,13 +64,15 @@ export default function SettingsManager() {
     if (!s) return;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim())) return toast('Enter a valid email address.', 'err');
     if (!validTz(s.timezone.trim())) return toast(`“${s.timezone}” is not a time zone. Pick one from the list.`, 'err');
+    if (!/^\d{4}$/.test(s.founded.trim())) return toast('Founded must be a year, e.g. 2017.', 'err');
+    if (!s.heroTitle.trim()) return toast('The hero headline cannot be empty.', 'err');
     const bad = s.socials.find((x) => x.href.trim() && !/^https?:\/\//i.test(x.href.trim()));
     if (bad) return toast(`${bad.label} link must start with https://`, 'err');
     setSaving(true);
     const data: SiteSettings = {
       ...s,
       email: s.email.trim(), phone: s.phone.trim(), whatsapp: s.whatsapp.replace(/\D/g, ''), address: s.address.trim(),
-      city: s.city.trim(), timezone: s.timezone.trim(), founder: s.founder.trim(), founderRole: s.founderRole.trim(),
+      city: s.city.trim(), timezone: s.timezone.trim(), founded: s.founded.trim(), heroText: s.heroText.trim(), heroButton: s.heroButton.trim(), founder: s.founder.trim(), founderRole: s.founderRole.trim(),
       founderQuote: s.founderQuote.trim().replace(/^[“"]|[”"]$/g, ''), statement: s.statement.trim(),
       socials: s.socials.map((x) => ({ label: x.label, href: x.href.trim() })),
       serviceText: Object.fromEntries(
@@ -99,10 +101,32 @@ export default function SettingsManager() {
       <header className="adm-head">
         <div>
           <h1>Studio details</h1>
-          <p className="adm-muted">Contact details, social links and the founder’s note.</p>
+          <p className="adm-muted">Home page text, contact details, social links (shown as icons on the hero, menu and footer), the founder’s note and the service cards.</p>
         </div>
         <button className="adm-btn adm-btn--primary" onClick={save} disabled={saving || !dirty}>{saving ? 'Saving…' : dirty ? 'Save changes' : 'Saved'}</button>
       </header>
+
+      <div className="adm-card">
+        <h2>Home page text</h2>
+        <p className="adm-muted adm-card__note">Press Enter for a new line. Wrap a word in *stars* for the elegant italic style, e.g. by *light*.</p>
+        <div className="adm-two">
+          <Field label="Hero headline" hint="Keep it to 2–3 short lines.">
+            <textarea rows={3} maxLength={90} value={s.heroTitle} onChange={(e) => set({ heroTitle: e.target.value })} />
+          </Field>
+          <Field label="Hero line" hint="The small line under the headline.">
+            <textarea rows={3} maxLength={120} value={s.heroText} onChange={(e) => set({ heroText: e.target.value })} />
+          </Field>
+          <Field label="Hero button">
+            <input maxLength={28} value={s.heroButton} onChange={(e) => set({ heroButton: e.target.value })} />
+          </Field>
+          <Field label="Founded (year)" hint="Shown in the footer and the founder’s note.">
+            <input inputMode="numeric" maxLength={4} value={s.founded} onChange={(e) => set({ founded: e.target.value })} />
+          </Field>
+          <Field label="Services heading"><textarea rows={2} maxLength={60} value={s.servicesTitle} onChange={(e) => set({ servicesTitle: e.target.value })} /></Field>
+          <Field label="Projects heading"><textarea rows={2} maxLength={60} value={s.workTitle} onChange={(e) => set({ workTitle: e.target.value })} /></Field>
+          <Field label="Contact heading"><textarea rows={2} maxLength={60} value={s.contactTitle} onChange={(e) => set({ contactTitle: e.target.value })} /></Field>
+        </div>
+      </div>
 
       <div className="adm-card">
         <h2>Contact</h2>
@@ -131,7 +155,7 @@ export default function SettingsManager() {
 
       <div className="adm-card">
         <h2>Social links</h2>
-        <p className="adm-muted adm-card__note">Paste full links. Empty ones are hidden on the site.</p>
+        <p className="adm-muted adm-card__note">Paste full profile links. Each one with a link shows as an icon on the hero, in the menu and in the footer; empty ones are hidden.</p>
         <div className="adm-two">
           {s.socials.map((x, i) => (
             <Field key={x.label} label={x.label}>

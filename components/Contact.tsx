@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Roll } from './Motion';
 import { useSite } from './SiteSettings';
+import { SectionTitle } from './RichText';
 import { Arrow } from './Icons';
 
 const TYPES = ['Architecture', 'Interior', 'Visualization'];
@@ -35,10 +36,7 @@ export default function Contact() {
       <div className="wrap contact__grid">
         <div>
           <span className="label" data-reveal><i /> Contact</span>
-          <h2 className="display lines contact__title" data-reveal>
-            <span><span>Let&apos;s design</span></span>
-            <span><span style={{ '--i': 1 } as React.CSSProperties}>what&apos;s <em>next.</em></span></span>
-          </h2>
+          <SectionTitle text={site.contactTitle} className="display contact__title" />
           <a href={`mailto:${site.email}`} className="contact__mail" data-reveal data-magnetic>
             <span>{site.email}</span>
           </a>

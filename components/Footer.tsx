@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from '@/lib/motion';
-import { nav, site as base } from '@/lib/content';
+import { nav } from '@/lib/content';
 import { useSite } from './SiteSettings';
+import { SocialLinks } from './Social';
 import { TLink } from './Motion';
 
 /** Falls back to UTC if the admin typed an unknown time zone. */
@@ -45,7 +46,7 @@ export default function Footer() {
           {socials.length > 0 && (
             <div>
               <p className="footer__h">Follow</p>
-              <ul>{socials.map((s) => <li key={s.label}><a className="link-u" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul>
+              <SocialLinks socials={socials} className="socials socials--footer" />
             </div>
           )}
           <div>
@@ -71,7 +72,7 @@ export default function Footer() {
       </div>
       <div className="wrap">
         <div className="footer__bottom">
-          <span>© {new Date().getFullYear()} TheMineArch. Founded by {site.founder}, {base.founded}.</span>
+          <span>© {new Date().getFullYear()} TheMineArch. Founded by {site.founder}, {site.founded}.</span>
           <a href="#top" className="link-u">Back to top ↑</a>
         </div>
       </div>

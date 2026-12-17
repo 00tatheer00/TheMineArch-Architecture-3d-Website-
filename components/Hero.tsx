@@ -9,7 +9,8 @@ import { prefersReduced } from '@/lib/motion';
 import type { HeroSlide } from '@/lib/types';
 import { Arrow, Moon, Sun } from './Icons';
 import { Roll } from './Motion';
-import { site as base } from '@/lib/content';
+import { linesOf, rich } from './RichText';
+import { SocialLinks } from './Social';
 import { useSite } from './SiteSettings';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -186,13 +187,13 @@ export default function Hero({ slides }: { slides: HeroSlide[] }) {
       <div className="hero__ui wrap">
         <div className="hero__title">
           <h1 className="display">
-            <span className="intro-line"><span style={d(0.15)}>Spaces shaped</span></span>
-            <span className="intro-line"><span style={d(0.27)}>by <em>light</em>,</span></span>
-            <span className="intro-line"><span style={d(0.39)}>built to <em>last.</em></span></span>
+            {linesOf(site.heroTitle).map((l, i) => (
+              <span key={i} className="intro-line"><span style={d(0.15 + i * 0.12)}>{rich(l)}</span></span>
+            ))}
           </h1>
           <div className="hero__sub intro-in" style={d(0.7)}>
-            <p>Architecture and interiors by {site.founder}, since {base.founded}.</p>
-            <a href="#work" className="btn btn--light" data-magnetic><Roll>Explore our work</Roll><Arrow /></a>
+            <p>{site.heroText}</p>
+            <a href="#work" className="btn btn--light" data-magnetic><Roll>{site.heroButton}</Roll><Arrow /></a>
           </div>
         </div>
 
@@ -242,6 +243,7 @@ export default function Hero({ slides }: { slides: HeroSlide[] }) {
           </div>
         </div>
       </div>
+      <SocialLinks socials={site.socials} className="socials hero__socials intro-in" />
       <div className="hero__scroll intro-in" style={d(1.1)} aria-hidden="true"><span /></div>
     </section>
   );

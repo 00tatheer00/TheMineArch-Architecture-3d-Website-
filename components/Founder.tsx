@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { useRef } from 'react';
-import { site as base } from '@/lib/content';
 import { useSite } from './SiteSettings';
 import { useInView } from '@/lib/motion';
 
@@ -35,7 +34,7 @@ export default function Founder() {
           <svg viewBox="0 0 320 40" aria-hidden="true">
             <path pathLength={1} d="M4 28C60 10 120 34 170 22S268 6 316 18" />
           </svg>
-          <span className="founder__role">{site.founderRole}, TheMineArch · since {base.founded}</span>
+          <span className="founder__role">{site.founderRole}, TheMineArch · since {site.founded}</span>
         </div>
       </div>
     </section>

@@ -140,6 +140,13 @@ export const defaultSettings: SiteSettings = {
   founderQuote,
   founderImage: '/images/about-bg.jpg',
   statement,
+  founded: String(site.founded),
+  heroTitle: 'Spaces shaped\nby *light*,\nbuilt to *last.*',
+  heroText: `Architecture and interiors by ${site.founder}, since ${site.founded}.`,
+  heroButton: 'Explore our work',
+  servicesTitle: 'Three disciplines,\none *studio.*',
+  workTitle: 'Recent projects,\nquietly *remarkable.*',
+  contactTitle: "Let's design\nwhat's *next.*",
   serviceImages: { arch: '/images/hero/day.jpg', interior: '/images/hero-bg.jpg', viz: '/images/night/garden-house.jpg' },
   serviceText: Object.fromEntries(services.map((s) => [s.icon, { title: s.title, text: s.text }])) as SiteSettings['serviceText'],
 };

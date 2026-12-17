@@ -4,21 +4,19 @@ import { services } from '@/lib/content';
 import Image from 'next/image';
 import { ArrowUR } from './Icons';
 import { useSite } from './SiteSettings';
+import { SectionTitle } from './RichText';
 import { TLink } from './Motion';
 import { slugOf } from '@/lib/categories';
 import type { CSSProperties } from 'react';
 
 export default function Services() {
-  const { serviceImages, serviceText } = useSite();
+  const { serviceImages, serviceText, servicesTitle } = useSite();
   return (
     <section className="section services" id="services">
       <div className="wrap">
         <div className="head">
           <span className="label" data-reveal><i /> Services</span>
-          <h2 className="h2 lines" data-reveal>
-            <span><span>Three disciplines,</span></span>
-            <span><span style={{ '--i': 1 } as CSSProperties}>one <em>studio.</em></span></span>
-          </h2>
+          <SectionTitle text={servicesTitle} />
         </div>
         <div className="tiles">
           {services.map((s, i) => (
