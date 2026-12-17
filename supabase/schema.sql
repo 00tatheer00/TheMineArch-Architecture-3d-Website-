@@ -55,6 +55,14 @@ language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.is_admin() to anon, authenticated;
 
+-- ---------------------------------------------------------------- table access for the API roles
+-- Newer Supabase projects do not expose new tables to the API automatically. These grants open the door;
+-- the row level security policies below decide which rows each role may actually read or change.
+grant usage on schema public to anon, authenticated;
+grant select on public.projects, public.hero_slides to anon, authenticated;
+grant insert, update, delete on public.projects, public.hero_slides to authenticated;
+grant select on public.admins to authenticated;
+
 -- ---------------------------------------------------------------- row level security
 alter table public.admins enable row level security;
 alter table public.hero_slides enable row level security;
