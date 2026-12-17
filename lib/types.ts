@@ -69,6 +69,10 @@ export type SiteSettings = {
   founderQuote: string;
   founderImage: string;
   statement: string;
+  /** Photo revealed on hover, per service card (keys match the card icons). */
+  serviceImages: Record<ServiceKey, string>;
 };
+
+export type ServiceKey = 'arch' | 'interior' | 'viz';
 
 export const SOCIALS = ['Instagram', 'LinkedIn', 'Behance', 'Facebook', 'YouTube', 'Pinterest'] as const;

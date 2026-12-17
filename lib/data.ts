@@ -1,7 +1,7 @@
 import 'server-only';
 import { projects as fallbackProjects, heroSlides as fallbackHero, defaultSettings } from './content';
 import { serverClient, supabaseConfigured } from './supabase';
-import type { HeroSlide, Project, ProjectRow, SiteSettings, SlideRow } from './types';
+import type { HeroSlide, Project, ProjectRow, ServiceKey, SiteSettings, SlideRow } from './types';
 
 /**
  * Content for the public site. Comes from Supabase (published rows, in admin order);
@@ -69,7 +69,13 @@ export async function getSettings(): Promise<SiteSettings> {
   const merged = { ...defaultSettings };
   for (const k of Object.keys(saved) as (keyof SiteSettings)[]) {
     const v = saved[k];
+    if (k === 'serviceImages') continue;
     if (k === 'socials' ? Array.isArray(v) : typeof v === 'string' && v.trim() !== '') (merged as Record<string, unknown>)[k] = v;
+  }
+  // service photos: each one falls back on its own
+  merged.serviceImages = { ...defaultSettings.serviceImages };
+  for (const [k, v] of Object.entries(saved.serviceImages ?? {})) {
+    if (typeof v === 'string' && v && k in merged.serviceImages) merged.serviceImages[k as ServiceKey] = v;
   }
   return merged;
 }

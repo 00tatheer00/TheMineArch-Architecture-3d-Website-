@@ -3,6 +3,7 @@
 import { services } from '@/lib/content';
 import Image from 'next/image';
 import { ArrowUR } from './Icons';
+import { useSite } from './SiteSettings';
 import type { CSSProperties } from 'react';
 
 const o = (s: number) => ({ '--o': s }) as CSSProperties;
@@ -55,6 +56,7 @@ const ICONS: Record<(typeof services)[number]['icon'], React.ReactNode> = {
 };
 
 export default function Services() {
+  const { serviceImages } = useSite();
   return (
     <section className="section services" id="services">
       <div className="wrap">
@@ -69,7 +71,7 @@ export default function Services() {
           {services.map((s, i) => (
             <a key={s.no} href="#contact" className="tile" data-reveal style={{ '--d': `${i * 0.08}s` } as CSSProperties}>
               <span className="tile__media" aria-hidden="true">
-                <Image src={s.image} alt="" fill sizes="(max-width: 1100px) 100vw, 34vw" quality={72} />
+                <Image src={serviceImages[s.icon]} alt="" fill sizes="(max-width: 1100px) 100vw, 34vw" quality={72} />
               </span>
               <span className="tile__no">{s.no}</span>
               <svg className="tile__icon" viewBox="0 0 120 90" aria-hidden="true">{ICONS[s.icon]}</svg>

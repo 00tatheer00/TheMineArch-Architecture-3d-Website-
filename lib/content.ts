@@ -117,9 +117,9 @@ export const projects: Project[] = [
 export const featured = projects.filter((p) => p.featured);
 
 export const services = [
-  { no: '01', title: 'Architecture', text: 'New homes and buildings, from first sketch to built detail.', icon: 'arch', image: '/images/hero/day.jpg' },
-  { no: '02', title: 'Interiors', text: 'Rooms of light, material and bespoke joinery.', icon: 'interior', image: '/images/hero-bg.jpg' },
-  { no: '03', title: 'Visualization', text: 'Photoreal 3D renders and walkthroughs, by day and by night.', icon: 'viz', image: '/images/night/garden-house.jpg' },
+  { no: '01', title: 'Architecture', text: 'New homes and buildings, from first sketch to built detail.', icon: 'arch' },
+  { no: '02', title: 'Interiors', text: 'Rooms of light, material and bespoke joinery.', icon: 'interior' },
+  { no: '03', title: 'Visualization', text: 'Photoreal 3D renders and walkthroughs, by day and by night.', icon: 'viz' },
 ] as const;
 
 // CONFIRM: founder words drafted for layout
@@ -140,4 +140,5 @@ export const defaultSettings: SiteSettings = {
   founderQuote,
   founderImage: '/images/about-bg.jpg',
   statement,
+  serviceImages: { arch: '/images/hero/day.jpg', interior: '/images/hero-bg.jpg', viz: '/images/night/garden-house.jpg' },
 };

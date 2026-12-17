@@ -4,10 +4,13 @@ import { useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase';
 import { refreshSite, removeImage } from '@/lib/admin';
 import { defaultSettings } from '@/lib/content';
-import { SOCIALS, type SiteSettings } from '@/lib/types';
+import { SOCIALS, type ServiceKey, type SiteSettings } from '@/lib/types';
+import { services } from '@/lib/content';
 import { Field, ImageField, useToast } from './ui';
 
 const ZONES = ['Asia/Karachi', 'Asia/Kolkata', 'Asia/Dubai', 'Asia/Riyadh', 'Europe/London', 'America/New_York', 'Australia/Melbourne', 'Australia/Sydney'];
+
+const imagesOf = (x: SiteSettings) => [x.founderImage, ...Object.values(x.serviceImages)].filter(Boolean);
 
 const validTz = (tz: string) => {
   try {
@@ -21,7 +24,7 @@ const validTz = (tz: string) => {
 /** Contact details, social links, founder and studio statement — one record, saved together. */
 export default function SettingsManager() {
   const [s, setS] = useState<SiteSettings | null>(null);
-  const [savedImage, setSavedImage] = useState('');
+  const [savedImages, setSavedImages] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
   const toast = useToast();
@@ -34,8 +37,9 @@ export default function SettingsManager() {
       const merged = { ...defaultSettings, ...saved };
       // every known network gets a row, in a fixed order
       merged.socials = SOCIALS.map((label) => ({ label, href: saved.socials?.find((x) => x.label === label)?.href ?? '' }));
+      merged.serviceImages = { ...defaultSettings.serviceImages, ...(saved.serviceImages ?? {}) };
       setS(merged);
-      setSavedImage(merged.founderImage);
+      setSavedImages(imagesOf(merged));
     });
   }, [sb, toast]);
 
@@ -70,8 +74,10 @@ export default function SettingsManager() {
     const { error } = await sb.from('settings').upsert({ id: 1, data });
     setSaving(false);
     if (error) return toast(error.message, 'err');
-    if (savedImage && savedImage !== data.founderImage) removeImage(savedImage);
-    setSavedImage(data.founderImage);
+    // photos that were replaced are no longer needed
+    const now = new Set(imagesOf(data));
+    savedImages.filter((u) => !now.has(u)).forEach(removeImage);
+    setSavedImages([...now]);
     setDirty(false);
     const ok = await refreshSite();
     toast(ok ? 'Studio details saved — live on the site' : 'Saved. The site updates within 5 minutes.');
@@ -139,6 +145,24 @@ export default function SettingsManager() {
           <textarea rows={3} maxLength={220} value={s.founderQuote} onChange={(e) => set({ founderQuote: e.target.value })} />
         </Field>
         <ImageField label="Founder / studio photo" required folder="site" max={2000} value={s.founderImage || null} onChange={(u) => set({ founderImage: u ?? defaultSettings.founderImage })} hint="Shown beside the quote. Portrait or landscape both work." />
+      </div>
+
+      <div className="adm-card">
+        <h2>Service card photos</h2>
+        <p className="adm-muted adm-card__note">The photo that rises behind each service card on hover (and shows on phones).</p>
+        <div className="adm-three adm-services">
+          {services.map((sv) => (
+            <ImageField
+              key={sv.icon}
+              label={sv.title}
+              required
+              folder="site"
+              max={1800}
+              value={s.serviceImages[sv.icon as ServiceKey]}
+              onChange={(u) => set({ serviceImages: { ...s.serviceImages, [sv.icon]: u ?? defaultSettings.serviceImages[sv.icon as ServiceKey] } })}
+            />
+          ))}
+        </div>
       </div>
 
       <div className="adm-savebar" data-on={dirty || undefined}>
