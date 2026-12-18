@@ -254,12 +254,14 @@ body::before {
 .socials { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .socials a { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink); transition: background 0.35s, color 0.35s, border-color 0.35s; }
 .socials a:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.socials .is-soon { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink); opacity: 0.75; cursor: default; }
 .si { width: 18px; height: 18px; }
 /* hero: a slim vertical rail on the right edge, between two hairlines */
 .hero__socials { position: absolute; z-index: 3; right: max(14px, calc(var(--pad) * 0.5)); top: 50%; transform: translateY(-50%); flex-direction: column; align-items: center; gap: 10px; }
 .hero__socials::before, .hero__socials::after { content: ''; width: 1px; height: 46px; background: rgba(255, 255, 255, 0.35); }
 .hero__socials a { width: 40px; height: 40px; color: #fff; border-color: rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.18); }
 .hero__socials a:hover { background: #fff; color: #111; border-color: #fff; }
+.hero__socials .is-soon { width: 40px; height: 40px; color: #fff; border-color: rgba(255, 255, 255, 0.35); background: rgba(0, 0, 0, 0.18); }
 @media (max-width: 820px) { .hero__socials { display: none; } }
 .socials--menu { margin-top: 26px; }
 .socials--footer { margin-top: 2px; }

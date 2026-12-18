@@ -168,6 +168,10 @@ body:has(.adm) { background: #f4f2ee; }
 .adm-savebar[data-on] { transform: translate(-50%, 0); }
 .adm-savebar .adm-btn--primary { background: var(--a-accent); border-color: var(--a-accent); }
 
+.adm-social__row { display: flex; gap: 10px; align-items: center; }
+.adm-check { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--a-ink-2); white-space: nowrap; cursor: pointer; }
+.adm-check input { width: 16px; height: 16px; accent-color: var(--a-ink); }
+
 /* small screens */
 @media (max-width: 900px) {
   .adm-shell { grid-template-columns: 1fr; }

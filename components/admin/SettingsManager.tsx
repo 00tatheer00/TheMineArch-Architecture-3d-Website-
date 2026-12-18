@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { browserClient } from '@/lib/supabase';
 import { refreshSite, removeImage } from '@/lib/admin';
 import { defaultSettings } from '@/lib/content';
-import { SOCIALS, type ServiceKey, type SiteSettings } from '@/lib/types';
+import { normalizeSocials, type ServiceKey, type SiteSettings } from '@/lib/types';
 import { services } from '@/lib/content';
 import { Field, ImageField, useToast } from './ui';
 
@@ -36,7 +36,7 @@ export default function SettingsManager() {
       const saved = (data?.data ?? {}) as Partial<SiteSettings>;
       const merged = { ...defaultSettings, ...saved };
       // every known network gets a row, in a fixed order
-      merged.socials = SOCIALS.map((label) => ({ label, href: saved.socials?.find((x) => x.label === label)?.href ?? '' }));
+      merged.socials = normalizeSocials(saved.socials);
       merged.serviceImages = { ...defaultSettings.serviceImages, ...(saved.serviceImages ?? {}) };
       merged.serviceText = Object.fromEntries(
         Object.entries(defaultSettings.serviceText).map(([k, d]) => [k, { ...d, ...(saved.serviceText?.[k as ServiceKey] ?? {}) }]),
@@ -74,7 +74,7 @@ export default function SettingsManager() {
       email: s.email.trim(), phone: s.phone.trim(), whatsapp: s.whatsapp.replace(/\D/g, ''), address: s.address.trim(),
       city: s.city.trim(), timezone: s.timezone.trim(), founded: s.founded.trim(), heroText: s.heroText.trim(), heroButton: s.heroButton.trim(), founder: s.founder.trim(), founderRole: s.founderRole.trim(),
       founderQuote: s.founderQuote.trim().replace(/^[“"]|[”"]$/g, ''), statement: s.statement.trim(),
-      socials: s.socials.map((x) => ({ label: x.label, href: x.href.trim() })),
+      socials: s.socials.map((x) => ({ label: x.label, href: x.href.trim(), show: Boolean(x.show) })),
       serviceText: Object.fromEntries(
         Object.entries(s.serviceText).map(([k, v]) => [k, { title: v.title.trim(), text: v.text.trim() }]),
       ) as SiteSettings['serviceText'],
@@ -155,17 +155,25 @@ export default function SettingsManager() {
 
       <div className="adm-card">
         <h2>Social links</h2>
-        <p className="adm-muted adm-card__note">Paste full profile links. Each one with a link shows as an icon on the hero, in the menu and in the footer; empty ones are hidden.</p>
+        <p className="adm-muted adm-card__note">Paste full profile links. Icons show on the hero, in the menu and in the footer. A ticked network without a link shows its icon as “coming soon” (not clickable) until you add the link.</p>
         <div className="adm-two">
           {s.socials.map((x, i) => (
-            <Field key={x.label} label={x.label}>
-              <input
-                type="url"
-                placeholder={`https://${x.label.toLowerCase()}.com/…`}
-                value={x.href}
-                onChange={(e) => set({ socials: s.socials.map((y, k) => (k === i ? { ...y, href: e.target.value } : y)) })}
-              />
-            </Field>
+            <div key={x.label} className="adm-field adm-social">
+              <span>{x.label}</span>
+              <div className="adm-social__row">
+                <input
+                  type="url"
+                  aria-label={`${x.label} link`}
+                  placeholder={`https://${x.label.toLowerCase()}.com/…`}
+                  value={x.href}
+                  onChange={(e) => set({ socials: s.socials.map((y, k) => (k === i ? { ...y, href: e.target.value } : y)) })}
+                />
+                <label className="adm-check" title="Show the icon on the site even before a link is added">
+                  <input type="checkbox" checked={Boolean(x.show) || Boolean(x.href.trim())} disabled={Boolean(x.href.trim())} onChange={(e) => set({ socials: s.socials.map((y, k) => (k === i ? { ...y, show: e.target.checked } : y)) })} />
+                  Show icon
+                </label>
+              </div>
+            </div>
           ))}
         </div>
       </div>

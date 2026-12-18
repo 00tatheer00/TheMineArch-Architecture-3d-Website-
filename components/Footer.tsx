@@ -5,6 +5,7 @@ import { useInView } from '@/lib/motion';
 import { nav } from '@/lib/content';
 import { useSite } from './SiteSettings';
 import { SocialLinks } from './Social';
+import { visibleSocials } from '@/lib/types';
 import { TLink } from './Motion';
 
 /** Falls back to UTC if the admin typed an unknown time zone. */
@@ -19,7 +20,7 @@ function validTz(tz: string) {
 
 export default function Footer() {
   const site = useSite();
-  const socials = site.socials.filter((s) => s.href && s.href !== '#');
+  const socials = visibleSocials(site.socials);
   const [time, setTime] = useState('');
   const word = useRef<HTMLDivElement>(null);
   useInView(word, undefined, '0px');

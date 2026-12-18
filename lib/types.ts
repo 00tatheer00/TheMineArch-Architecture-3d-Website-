@@ -64,7 +64,7 @@ export type SiteSettings = {
   address: string;
   city: string;
   timezone: string; // IANA name for the footer clock, e.g. Asia/Karachi
-  socials: { label: string; href: string }[];
+  socials: Social[];
   founder: string;
   founderRole: string;
   founderQuote: string;
@@ -85,5 +85,21 @@ export type SiteSettings = {
 };
 
 export type ServiceKey = 'arch' | 'interior' | 'viz';
+
+export type Social = { label: string; href: string; /** show the icon even before a link is added */ show?: boolean };
+
+/** Shown by default (with or without a link) until the admin hides them. */
+export const DEFAULT_SOCIALS = ['Instagram', 'LinkedIn', 'Behance', 'Fiverr', 'Upwork'];
+
+/** Every network, in a fixed order, merged with what was saved. */
+export function normalizeSocials(saved: Partial<Social>[] | undefined): Social[] {
+  return SOCIALS.map((label) => {
+    const s = saved?.find((x) => x.label === label);
+    return { label, href: (s?.href ?? '').trim(), show: s?.show ?? DEFAULT_SOCIALS.includes(label) };
+  });
+}
+
+/** What the site shows: networks with a link, plus those switched on. */
+export const visibleSocials = (list: Social[]) => list.filter((s) => (s.href && s.href !== '#') || s.show);
 
 export const SOCIALS = ['Instagram', 'LinkedIn', 'Behance', 'Fiverr', 'Upwork', 'Facebook', 'YouTube', 'Pinterest'] as const;

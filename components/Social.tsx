@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { visibleSocials, type Social } from '@/lib/types';
 
 /** Monochrome brand glyphs (24×24), drawn to sit together at small sizes. */
 const ICONS: Record<string, ReactNode> = {
@@ -36,19 +37,27 @@ export function SocialIcon({ label }: { label: string }) {
   );
 }
 
-/** Row (or column) of round icon links; only networks that have a link are shown. */
-export function SocialLinks({ socials, className = 'socials' }: { socials: { label: string; href: string }[]; className?: string }) {
-  const list = socials.filter((s) => s.href && s.href !== '#');
+/** Row (or column) of round icons: a link when the admin has added a URL, otherwise a quiet placeholder. */
+export function SocialLinks({ socials, className = 'socials' }: { socials: Social[]; className?: string }) {
+  const list = visibleSocials(socials);
   if (!list.length) return null;
   return (
     <ul className={className}>
-      {list.map((s) => (
-        <li key={s.label}>
-          <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label} data-magnetic>
-            <SocialIcon label={s.label} />
-          </a>
-        </li>
-      ))}
+      {list.map((s) =>
+        s.href && s.href !== '#' ? (
+          <li key={s.label}>
+            <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} title={s.label} data-magnetic>
+              <SocialIcon label={s.label} />
+            </a>
+          </li>
+        ) : (
+          <li key={s.label}>
+            <span className="is-soon" title={`${s.label} — coming soon`} aria-hidden="true">
+              <SocialIcon label={s.label} />
+            </span>
+          </li>
+        ),
+      )}
     </ul>
   );
 }

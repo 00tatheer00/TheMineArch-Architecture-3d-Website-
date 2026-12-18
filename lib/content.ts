@@ -1,6 +1,6 @@
 // Built-in copy. Studio details, projects and hero slides are edited in the admin panel (Supabase);
 // the values here are the fallback when Supabase is not connected. Items marked CONFIRM are placeholders.
-import type { SiteSettings } from './types';
+import { normalizeSocials, type SiteSettings } from './types';
 
 export const site = {
   name: 'TheMineArch',
@@ -134,7 +134,7 @@ export const defaultSettings: SiteSettings = {
   address: site.address,
   city: site.city,
   timezone: site.timezone,
-  socials: site.socials,
+  socials: normalizeSocials([]),
   founder: site.founder,
   founderRole: site.founderRole,
   founderQuote,
