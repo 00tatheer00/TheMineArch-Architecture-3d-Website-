@@ -2,15 +2,19 @@
    TheMineArch — sections below the hero (mobile-first)
    ========================================================================== */
 
-/* Page-wide drafting grid behind everything (fixed: composited, never repaints on scroll) */
-body::before {
+/* Page-wide drawing sheet behind everything (the studio's poster style: dimension lines, compass arcs,
+   radius notes, level markers). Two fixed layers — day and night — that cross-fade with the theme:
+   painted once, composited, never repainted on scroll. Made by scripts/make_bg.py. */
+body::before, body::after {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  --g: color-mix(in srgb, var(--ink) 4.5%, transparent);
-  background-image: linear-gradient(var(--g) 1px, transparent 1px), linear-gradient(90deg, var(--g) 1px, transparent 1px);
-  background-size: 96px 96px; background-position: calc(50% + 48px) 0;
-  -webkit-mask-image: radial-gradient(120% 90% at 50% 30%, #000 30%, transparent 80%);
-  mask-image: radial-gradient(120% 90% at 50% 30%, #000 30%, transparent 80%);
+  background: center / cover no-repeat; transition: opacity var(--mode-dur) var(--ease-mode);
+  will-change: opacity; transform: translateZ(0); /* own GPU layers: painted once, never with the page */
 }
+body::before { background-image: url('/images/bg-day.svg'); }
+body::after { background-image: url('/images/bg-night.svg'); opacity: 0; }
+[data-theme='night'] body::after { opacity: 1; }
+/* phones: show the compass arcs, the richest part of the sheet */
+@media (max-aspect-ratio: 1/1) { body::before, body::after { background-position: 80% 45%; } }
 
 .section { padding: clamp(84px, 11vw, 190px) 0; position: relative; }
 .head { grid-template-columns: 1fr; gap: 18px; }

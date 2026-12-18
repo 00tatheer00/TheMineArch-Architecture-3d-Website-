@@ -77,6 +77,7 @@ Projects, hero slides and studio details come from the admin panel. The services
 in **`lib/content.ts`**.
 
 - `components/Motion.tsx`: cursor, page curtain, preloader, rolling text
+- `scripts/make_bg.py`: the drawing-sheet page background (day + night SVGs in `public/images/bg-*.svg`)
 
 ## Performance
 

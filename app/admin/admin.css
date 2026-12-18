@@ -1,7 +1,7 @@
 /* ==========================================================================
    Admin panel — its own calm, light palette (independent of the site's day/night theme)
    ========================================================================== */
-body:has(.adm)::before { display: none; }
+body:has(.adm)::before, body:has(.adm)::after { display: none; }
 body:has(.adm) { background: #f4f2ee; }
 .adm {
   --a-bg: #f4f2ee; --a-card: #fff; --a-ink: #151515; --a-ink-2: #6b6760; --a-line: #e4e0d8; --a-accent: #a4712a;
